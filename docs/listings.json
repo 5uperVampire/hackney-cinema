@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:53:01+00:00",
+  "generated_at": "2026-12-29T18:52:01+00:00",
   "timezone": "Europe/London",
   "date_range": [
     "2026-12-29",
@@ -19,9 +19,9 @@
       "sort_name": "castle cinema",
       "subtitle": "Chatsworth Road, Hackney",
       "website": "https://thecastlecinema.com/calendar/",
-      "status": "empty",
-      "error": "No screenings found in the next 8 days.",
-      "film_count": 0
+      "status": "ok",
+      "error": null,
+      "film_count": 7
     },
     {
       "id": "picturehouse",
@@ -29,9 +29,9 @@
       "sort_name": "hackney picturehouse",
       "subtitle": "Mare Street, Hackney",
       "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-      "status": "empty",
-      "error": "No screenings found in the next 8 days.",
-      "film_count": 0
+      "status": "ok",
+      "error": null,
+      "film_count": 21
     },
     {
       "id": "rio",
@@ -39,9 +39,9 @@
       "sort_name": "rio cinema",
       "subtitle": "Kingsland Road, Hackney",
       "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-      "status": "empty",
-      "error": "No screenings found in the next 8 days.",
-      "film_count": 0
+      "status": "ok",
+      "error": null,
+      "film_count": 8
     },
     {
       "id": "vue",
@@ -49,8 +49,8 @@
       "sort_name": "vue westfield stratford",
       "subtitle": "Westfield Stratford City",
       "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-      "status": "empty",
-      "error": "No screenings found in the next 8 days.",
+      "status": "error",
+      "error": "RuntimeError: Vue website blocked GitHub's cloud server with a Cloudflare bot check (Turnstile).",
       "film_count": 0
     }
   ],
@@ -65,35 +65,281 @@
           "name": "The Castle Cinema",
           "subtitle": "Chatsworth Road, Hackney",
           "website": "https://thecastlecinema.com/calendar/",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://thecastlecinema.com/programme/116427/coward/",
+              "showtimes": [
+                {
+                  "time": "20:50",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18710/"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://thecastlecinema.com/programme/105951/dune-part-three/",
+              "showtimes": [
+                {
+                  "time": "17:45",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18690/"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 145,
+              "url": "https://thecastlecinema.com/programme/117247/la-gradiva/",
+              "showtimes": [
+                {
+                  "time": "18:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18691/"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 115,
+              "url": "https://thecastlecinema.com/programme/116497/paper-tiger/",
+              "showtimes": [
+                {
+                  "time": "21:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18711/"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "picturehouse",
           "name": "Hackney Picturehouse",
           "subtitle": "Mare Street, Hackney",
           "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Avengers: Doomsday",
+              "sort_key": "avengers: doomsday",
+              "match_key": "avengers doomsday",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018614",
+              "showtimes": [
+                {
+                  "time": "20:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111419/seats"
+                }
+              ]
+            },
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018854",
+              "showtimes": [
+                {
+                  "time": "20:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111420/seats"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018566",
+              "showtimes": [
+                {
+                  "time": "19:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111416/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Bola Negra",
+              "sort_key": "la bola negra",
+              "match_key": "la bola negra",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018749",
+              "showtimes": [
+                {
+                  "time": "19:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111418/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019031",
+              "showtimes": [
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111421/seats"
+                }
+              ]
+            },
+            {
+              "title": "You Can See Everything",
+              "sort_key": "you can see everything",
+              "match_key": "you can see everything",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018905",
+              "showtimes": [
+                {
+                  "time": "20:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111417/seats"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "rio",
           "name": "Rio Cinema",
           "subtitle": "Kingsland Road, Hackney",
           "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "DUNE: PART 3",
+              "sort_key": "dune: part 3",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3272611",
+              "showtimes": [
+                {
+                  "time": "16:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471930.TcsSection_936"
+                },
+                {
+                  "time": "19:30",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471932.TcsSection_936"
+                }
+              ]
+            },
+            {
+              "title": "HEXED",
+              "sort_key": "hexed",
+              "match_key": "hexed",
+              "poster": "posters/96451393-948e84.jpg",
+              "poster_source": "rio",
+              "certificate": "PG",
+              "runtime_mins": 109,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3217356",
+              "showtimes": [
+                {
+                  "time": "15:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471934.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "I SEE BUILDINGS FALL LIKE LIGHTNING",
+              "sort_key": "i see buildings fall like lightning",
+              "match_key": "i see buildings fall like lightning",
+              "poster": "posters/f24f5505-558e65.jpg",
+              "poster_source": "rio",
+              "certificate": "15",
+              "runtime_mins": 109,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3376991",
+              "showtimes": [
+                {
+                  "time": "20:40",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471936.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "Preview: LA GRADIVA",
+              "sort_key": "preview: la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 144,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471965",
+              "showtimes": [
+                {
+                  "time": "17:50",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472099.TcsSection_1299"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "vue",
           "name": "Vue Westfield Stratford",
           "subtitle": "Westfield Stratford City",
           "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
+          "status": "error",
+          "error": "RuntimeError: Vue website blocked GitHub's cloud server with a Cloudflare bot check (Turnstile).",
           "films": []
         }
       ]
@@ -108,35 +354,455 @@
           "name": "The Castle Cinema",
           "subtitle": "Chatsworth Road, Hackney",
           "website": "https://thecastlecinema.com/calendar/",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://thecastlecinema.com/programme/116427/coward/",
+              "showtimes": [
+                {
+                  "time": "10:10",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18694/show"
+                },
+                {
+                  "time": "15:50",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18698/"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://thecastlecinema.com/programme/105951/dune-part-three/",
+              "showtimes": [
+                {
+                  "time": "10:15",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18695/show"
+                },
+                {
+                  "time": "15:50",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18699/"
+                },
+                {
+                  "time": "21:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18701/"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 145,
+              "url": "https://thecastlecinema.com/programme/117247/la-gradiva/",
+              "showtimes": [
+                {
+                  "time": "12:50",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18696/show"
+                }
+              ]
+            },
+            {
+              "title": "NT Live: Golden Boy",
+              "sort_key": "nt live: golden boy",
+              "match_key": "golden boy",
+              "poster": "posters/1437a86b-c12b2d.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 180,
+              "url": "https://thecastlecinema.com/programme/113512/nt-live-golden-boy/",
+              "showtimes": [
+                {
+                  "time": "19:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18360/"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 115,
+              "url": "https://thecastlecinema.com/programme/116497/paper-tiger/",
+              "showtimes": [
+                {
+                  "time": "13:20",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18697/show"
+                },
+                {
+                  "time": "18:30",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18700/"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "picturehouse",
           "name": "Hackney Picturehouse",
           "subtitle": "Mare Street, Hackney",
           "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Avengers: Doomsday",
+              "sort_key": "avengers: doomsday",
+              "match_key": "avengers doomsday",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018614",
+              "showtimes": [
+                {
+                  "time": "13:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111431/seats"
+                },
+                {
+                  "time": "16:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111426/seats"
+                },
+                {
+                  "time": "20:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111435/seats"
+                }
+              ]
+            },
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018854",
+              "showtimes": [
+                {
+                  "time": "20:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111434/seats"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018566",
+              "showtimes": [
+                {
+                  "time": "13:15",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111429/seats"
+                },
+                {
+                  "time": "17:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111427/seats"
+                },
+                {
+                  "time": "19:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111438/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Bola Negra",
+              "sort_key": "la bola negra",
+              "match_key": "la bola negra",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018749",
+              "showtimes": [
+                {
+                  "time": "13:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111430/seats"
+                },
+                {
+                  "time": "16:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111436/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019031",
+              "showtimes": [
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111433/seats"
+                }
+              ]
+            },
+            {
+              "title": "Minotaur",
+              "sort_key": "minotaur",
+              "match_key": "minotaur",
+              "poster": "posters/dcb56129-3e8e38.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018839",
+              "showtimes": [
+                {
+                  "time": "14:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111439/seats"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018940",
+              "showtimes": [
+                {
+                  "time": "13:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111505/seats"
+                },
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111425/seats"
+                }
+              ]
+            },
+            {
+              "title": "Shaun the Sheep: The Beast of Mossy Bottom",
+              "sort_key": "shaun the sheep: the beast of mossy bottom",
+              "match_key": "shaun the sheep the beast of mossy bottom",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018425",
+              "showtimes": [
+                {
+                  "time": "12:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111424/seats"
+                }
+              ]
+            },
+            {
+              "title": "Taxi Driver",
+              "sort_key": "taxi driver",
+              "match_key": "taxi driver",
+              "poster": "posters/316cf2f4-e81302.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00000166",
+              "showtimes": [
+                {
+                  "time": "20:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-104363/seats"
+                }
+              ]
+            },
+            {
+              "title": "Wild Horse Nine",
+              "sort_key": "wild horse nine",
+              "match_key": "wild horse 9",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018626",
+              "showtimes": [
+                {
+                  "time": "17:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111440/seats"
+                }
+              ]
+            },
+            {
+              "title": "Wildwood",
+              "sort_key": "wildwood",
+              "match_key": "wildwood",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018429",
+              "showtimes": [
+                {
+                  "time": "17:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111428/seats"
+                }
+              ]
+            },
+            {
+              "title": "You Can See Everything",
+              "sort_key": "you can see everything",
+              "match_key": "you can see everything",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018905",
+              "showtimes": [
+                {
+                  "time": "14:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111432/seats"
+                },
+                {
+                  "time": "16:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111437/seats"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "rio",
           "name": "Rio Cinema",
           "subtitle": "Kingsland Road, Hackney",
           "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "DUNE: PART 3",
+              "sort_key": "dune: part 3",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3272611",
+              "showtimes": [
+                {
+                  "time": "16:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471938.TcsSection_936"
+                },
+                {
+                  "time": "19:30",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471940.TcsSection_936"
+                }
+              ]
+            },
+            {
+              "title": "HEXED",
+              "sort_key": "hexed",
+              "match_key": "hexed",
+              "poster": "posters/96451393-948e84.jpg",
+              "poster_source": "rio",
+              "certificate": "PG",
+              "runtime_mins": 109,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3217356",
+              "showtimes": [
+                {
+                  "time": "15:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471942.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "I SEE BUILDINGS FALL LIKE LIGHTNING",
+              "sort_key": "i see buildings fall like lightning",
+              "match_key": "i see buildings fall like lightning",
+              "poster": "posters/f24f5505-558e65.jpg",
+              "poster_source": "rio",
+              "certificate": "15",
+              "runtime_mins": 109,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3376991",
+              "showtimes": [
+                {
+                  "time": "20:40",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471944.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "Preview: LA GRADIVA",
+              "sort_key": "preview: la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 144,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471965",
+              "showtimes": [
+                {
+                  "time": "17:50",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472101.TcsSection_1299"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "vue",
           "name": "Vue Westfield Stratford",
           "subtitle": "Westfield Stratford City",
           "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
+          "status": "error",
+          "error": "RuntimeError: Vue website blocked GitHub's cloud server with a Cloudflare bot check (Turnstile).",
           "films": []
         }
       ]
@@ -151,35 +817,411 @@
           "name": "The Castle Cinema",
           "subtitle": "Chatsworth Road, Hackney",
           "website": "https://thecastlecinema.com/calendar/",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://thecastlecinema.com/programme/116427/coward/",
+              "showtimes": [
+                {
+                  "time": "12:45",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18705/show"
+                },
+                {
+                  "time": "18:30",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18709/"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://thecastlecinema.com/programme/105951/dune-part-three/",
+              "showtimes": [
+                {
+                  "time": "12:30",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18713/show"
+                },
+                {
+                  "time": "18:15",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18708/"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 145,
+              "url": "https://thecastlecinema.com/programme/117247/la-gradiva/",
+              "showtimes": [
+                {
+                  "time": "15:30",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18706/"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 115,
+              "url": "https://thecastlecinema.com/programme/116497/paper-tiger/",
+              "showtimes": [
+                {
+                  "time": "10:15",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18712/show"
+                },
+                {
+                  "time": "15:45",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18707/"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "picturehouse",
           "name": "Hackney Picturehouse",
           "subtitle": "Mare Street, Hackney",
           "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Avengers: Doomsday",
+              "sort_key": "avengers: doomsday",
+              "match_key": "avengers doomsday",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018614",
+              "showtimes": [
+                {
+                  "time": "12:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111351/seats"
+                },
+                {
+                  "time": "14:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111353/seats"
+                },
+                {
+                  "time": "17:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111350/seats"
+                }
+              ]
+            },
+            {
+              "title": "Club Kid - Preview",
+              "sort_key": "club kid - preview",
+              "match_key": "club kid",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018988",
+              "showtimes": [
+                {
+                  "time": "18:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-110453/seats"
+                }
+              ]
+            },
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018854",
+              "showtimes": [
+                {
+                  "time": "18:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111359/seats"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018566",
+              "showtimes": [
+                {
+                  "time": "11:15",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111356/seats"
+                },
+                {
+                  "time": "15:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111354/seats"
+                },
+                {
+                  "time": "18:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111355/seats"
+                }
+              ]
+            },
+            {
+              "title": "Fjord",
+              "sort_key": "fjord",
+              "match_key": "fjord",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018691",
+              "showtimes": [
+                {
+                  "time": "11:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111444/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Bola Negra",
+              "sort_key": "la bola negra",
+              "match_key": "la bola negra",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018749",
+              "showtimes": [
+                {
+                  "time": "11:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111365/seats"
+                },
+                {
+                  "time": "14:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111360/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019031",
+              "showtimes": [
+                {
+                  "time": "18:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111358/seats"
+                }
+              ]
+            },
+            {
+              "title": "Minotaur",
+              "sort_key": "minotaur",
+              "match_key": "minotaur",
+              "poster": "posters/dcb56129-3e8e38.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018839",
+              "showtimes": [
+                {
+                  "time": "15:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111443/seats"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018940",
+              "showtimes": [
+                {
+                  "time": "18:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111363/seats"
+                }
+              ]
+            },
+            {
+              "title": "Wild Horse Nine",
+              "sort_key": "wild horse nine",
+              "match_key": "wild horse 9",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018626",
+              "showtimes": [
+                {
+                  "time": "15:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111362/seats"
+                }
+              ]
+            },
+            {
+              "title": "Wildwood",
+              "sort_key": "wildwood",
+              "match_key": "wildwood",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018429",
+              "showtimes": [
+                {
+                  "time": "12:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111442/seats"
+                }
+              ]
+            },
+            {
+              "title": "You Can See Everything",
+              "sort_key": "you can see everything",
+              "match_key": "you can see everything",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018905",
+              "showtimes": [
+                {
+                  "time": "11:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111364/seats"
+                },
+                {
+                  "time": "15:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111361/seats"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "rio",
           "name": "Rio Cinema",
           "subtitle": "Kingsland Road, Hackney",
           "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "DUNE: PART 3",
+              "sort_key": "dune: part 3",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3272611",
+              "showtimes": [
+                {
+                  "time": "14:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471949.TcsSection_936"
+                },
+                {
+                  "time": "17:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471951.TcsSection_936"
+                }
+              ]
+            },
+            {
+              "title": "HEXED",
+              "sort_key": "hexed",
+              "match_key": "hexed",
+              "poster": "posters/96451393-948e84.jpg",
+              "poster_source": "rio",
+              "certificate": "PG",
+              "runtime_mins": 109,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3217356",
+              "showtimes": [
+                {
+                  "time": "14:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471953.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "Preview: LA GRADIVA",
+              "sort_key": "preview: la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 144,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471965",
+              "showtimes": [
+                {
+                  "time": "17:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472103.TcsSection_1299"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "vue",
           "name": "Vue Westfield Stratford",
           "subtitle": "Westfield Stratford City",
           "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
+          "status": "error",
+          "error": "RuntimeError: Vue website blocked GitHub's cloud server with a Cloudflare bot check (Turnstile).",
           "films": []
         }
       ]
@@ -194,35 +1236,419 @@
           "name": "The Castle Cinema",
           "subtitle": "Chatsworth Road, Hackney",
           "website": "https://thecastlecinema.com/calendar/",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://thecastlecinema.com/programme/116427/coward/",
+              "showtimes": [
+                {
+                  "time": "18:20",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18718/"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://thecastlecinema.com/programme/105951/dune-part-three/",
+              "showtimes": [
+                {
+                  "time": "12:10",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18714/show"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 145,
+              "url": "https://thecastlecinema.com/programme/117247/la-gradiva/",
+              "showtimes": [
+                {
+                  "time": "15:15",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18716/"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 115,
+              "url": "https://thecastlecinema.com/programme/116497/paper-tiger/",
+              "showtimes": [
+                {
+                  "time": "21:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18720/"
+                }
+              ]
+            },
+            {
+              "title": "Silver Screenings: Remember the Night (1940)",
+              "sort_key": "silver screenings: remember the night (1940)",
+              "match_key": "remember the night",
+              "poster": "posters/4b7667cc-45fba8.jpg",
+              "poster_source": "castle",
+              "certificate": "PG",
+              "runtime_mins": 99,
+              "url": "https://thecastlecinema.com/programme/116411/silver-screenings-remember-the-night-1940/",
+              "showtimes": [
+                {
+                  "time": "12:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18215/"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://thecastlecinema.com/programme/112567/werwulf/",
+              "showtimes": [
+                {
+                  "time": "14:45",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18715/"
+                },
+                {
+                  "time": "18:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18717/"
+                },
+                {
+                  "time": "20:50",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18719/"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "picturehouse",
           "name": "Hackney Picturehouse",
           "subtitle": "Mare Street, Hackney",
           "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Avengers: Doomsday",
+              "sort_key": "avengers: doomsday",
+              "match_key": "avengers doomsday",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018614",
+              "showtimes": [
+                {
+                  "time": "14:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111237/seats"
+                },
+                {
+                  "time": "16:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111235/seats"
+                },
+                {
+                  "time": "20:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111239/seats"
+                }
+              ]
+            },
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018854",
+              "showtimes": [
+                {
+                  "time": "13:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111384/seats"
+                },
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111304/seats"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018566",
+              "showtimes": [
+                {
+                  "time": "13:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111236/seats"
+                },
+                {
+                  "time": "17:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111234/seats"
+                },
+                {
+                  "time": "20:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111238/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Bola Negra",
+              "sort_key": "la bola negra",
+              "match_key": "la bola negra",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018749",
+              "showtimes": [
+                {
+                  "time": "16:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111386/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019031",
+              "showtimes": [
+                {
+                  "time": "16:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111303/seats"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018940",
+              "showtimes": [
+                {
+                  "time": "13:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111302/seats"
+                },
+                {
+                  "time": "17:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-110570/seats"
+                },
+                {
+                  "time": "20:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-110571/seats"
+                }
+              ]
+            },
+            {
+              "title": "Power Trip",
+              "sort_key": "power trip",
+              "match_key": "power trip",
+              "poster": "posters/0ebb45d2-cebc48.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019013",
+              "showtimes": [
+                {
+                  "time": "13:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-110572/seats"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019018",
+              "showtimes": [
+                {
+                  "time": "14:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111004/seats"
+                },
+                {
+                  "time": "17:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111003/seats"
+                },
+                {
+                  "time": "20:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111002/seats"
+                }
+              ]
+            },
+            {
+              "title": "You Can See Everything",
+              "sort_key": "you can see everything",
+              "match_key": "you can see everything",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018905",
+              "showtimes": [
+                {
+                  "time": "13:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111305/seats"
+                },
+                {
+                  "time": "20:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111385/seats"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "rio",
           "name": "Rio Cinema",
           "subtitle": "Kingsland Road, Hackney",
           "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "COWARD",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471901",
+              "showtimes": [
+                {
+                  "time": "17:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471993.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "PAPER TIGER",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 114,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471887",
+              "showtimes": [
+                {
+                  "time": "14:30",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471991.TcsSection_1299"
+                },
+                {
+                  "time": "20:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471995.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "WERWULF",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471625",
+              "showtimes": [
+                {
+                  "time": "14:45",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471985.TcsSection_936"
+                },
+                {
+                  "time": "17:30",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471987.TcsSection_936"
+                },
+                {
+                  "time": "20:20",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471989.TcsSection_936"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "vue",
           "name": "Vue Westfield Stratford",
           "subtitle": "Westfield Stratford City",
           "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
+          "status": "error",
+          "error": "RuntimeError: Vue website blocked GitHub's cloud server with a Cloudflare bot check (Turnstile).",
           "films": []
         }
       ]
@@ -237,35 +1663,466 @@
           "name": "The Castle Cinema",
           "subtitle": "Chatsworth Road, Hackney",
           "website": "https://thecastlecinema.com/calendar/",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://thecastlecinema.com/programme/116427/coward/",
+              "showtimes": [
+                {
+                  "time": "10:20",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/pwyc/18722/show"
+                },
+                {
+                  "time": "15:30",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18726/"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://thecastlecinema.com/programme/105951/dune-part-three/",
+              "showtimes": [
+                {
+                  "time": "15:15",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18725/"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 145,
+              "url": "https://thecastlecinema.com/programme/117247/la-gradiva/",
+              "showtimes": [
+                {
+                  "time": "20:50",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18729/"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 115,
+              "url": "https://thecastlecinema.com/programme/116497/paper-tiger/",
+              "showtimes": [
+                {
+                  "time": "13:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18724/"
+                },
+                {
+                  "time": "18:10",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18727/"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://thecastlecinema.com/programme/112567/werwulf/",
+              "showtimes": [
+                {
+                  "time": "10:10",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18721/"
+                },
+                {
+                  "time": "12:40",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18723/"
+                },
+                {
+                  "time": "18:20",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18728/"
+                },
+                {
+                  "time": "21:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18730/"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "picturehouse",
           "name": "Hackney Picturehouse",
           "subtitle": "Mare Street, Hackney",
           "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Avengers: Doomsday",
+              "sort_key": "avengers: doomsday",
+              "match_key": "avengers doomsday",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018614",
+              "showtimes": [
+                {
+                  "time": "11:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111460/seats"
+                },
+                {
+                  "time": "14:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111446/seats"
+                },
+                {
+                  "time": "16:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111459/seats"
+                },
+                {
+                  "time": "20:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111453/seats"
+                }
+              ]
+            },
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018854",
+              "showtimes": [
+                {
+                  "time": "14:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111448/seats"
+                },
+                {
+                  "time": "20:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111451/seats"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018566",
+              "showtimes": [
+                {
+                  "time": "11:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111462/seats"
+                },
+                {
+                  "time": "13:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111450/seats"
+                },
+                {
+                  "time": "16:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111457/seats"
+                },
+                {
+                  "time": "20:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111454/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Bola Negra",
+              "sort_key": "la bola negra",
+              "match_key": "la bola negra",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018749",
+              "showtimes": [
+                {
+                  "time": "16:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111445/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019031",
+              "showtimes": [
+                {
+                  "time": "17:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111458/seats"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018940",
+              "showtimes": [
+                {
+                  "time": "14:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111447/seats"
+                },
+                {
+                  "time": "17:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111456/seats"
+                },
+                {
+                  "time": "20:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111452/seats"
+                }
+              ]
+            },
+            {
+              "title": "Stick Man",
+              "sort_key": "stick man",
+              "match_key": "stick man",
+              "poster": "posters/473e827d-26d240.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00005403",
+              "showtimes": [
+                {
+                  "time": "12:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111464/seats"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019018",
+              "showtimes": [
+                {
+                  "time": "11:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111461/seats"
+                },
+                {
+                  "time": "14:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111008/seats"
+                },
+                {
+                  "time": "17:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111007/seats"
+                },
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111006/seats"
+                }
+              ]
+            },
+            {
+              "title": "Wildwood",
+              "sort_key": "wildwood",
+              "match_key": "wildwood",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018429",
+              "showtimes": [
+                {
+                  "time": "11:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111485/seats"
+                }
+              ]
+            },
+            {
+              "title": "You Can See Everything",
+              "sort_key": "you can see everything",
+              "match_key": "you can see everything",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018905",
+              "showtimes": [
+                {
+                  "time": "13:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111449/seats"
+                },
+                {
+                  "time": "20:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111455/seats"
+                }
+              ]
+            },
+            {
+              "title": "Zootropolis",
+              "sort_key": "zootropolis",
+              "match_key": "zootropolis",
+              "poster": "posters/f9bd3982-26d4a7.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00017691",
+              "showtimes": [
+                {
+                  "time": "11:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111463/seats"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "rio",
           "name": "Rio Cinema",
           "subtitle": "Kingsland Road, Hackney",
           "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "COWARD",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471901",
+              "showtimes": [
+                {
+                  "time": "17:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472005.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "PAPER TIGER",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 114,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471887",
+              "showtimes": [
+                {
+                  "time": "14:30",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472003.TcsSection_1299"
+                },
+                {
+                  "time": "20:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472007.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "WERWULF",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471625",
+              "showtimes": [
+                {
+                  "time": "14:45",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471997.TcsSection_936"
+                },
+                {
+                  "time": "17:30",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471999.TcsSection_936"
+                },
+                {
+                  "time": "20:20",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472001.TcsSection_936"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "vue",
           "name": "Vue Westfield Stratford",
           "subtitle": "Westfield Stratford City",
           "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
+          "status": "error",
+          "error": "RuntimeError: Vue website blocked GitHub's cloud server with a Cloudflare bot check (Turnstile).",
           "films": []
         }
       ]
@@ -280,35 +2137,456 @@
           "name": "The Castle Cinema",
           "subtitle": "Chatsworth Road, Hackney",
           "website": "https://thecastlecinema.com/calendar/",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://thecastlecinema.com/programme/116427/coward/",
+              "showtimes": [
+                {
+                  "time": "15:20",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18734/"
+                },
+                {
+                  "time": "20:30",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18738/"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://thecastlecinema.com/programme/105951/dune-part-three/",
+              "showtimes": [
+                {
+                  "time": "16:30",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18735/"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 145,
+              "url": "https://thecastlecinema.com/programme/117247/la-gradiva/",
+              "showtimes": [
+                {
+                  "time": "12:20",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/pwyc/18732/show"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 115,
+              "url": "https://thecastlecinema.com/programme/116497/paper-tiger/",
+              "showtimes": [
+                {
+                  "time": "18:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18736/"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://thecastlecinema.com/programme/112567/werwulf/",
+              "showtimes": [
+                {
+                  "time": "11:00",
+                  "format": "Sold out · SUB",
+                  "url": "https://thecastlecinema.com/bookings/18731/"
+                },
+                {
+                  "time": "13:45",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18733/"
+                },
+                {
+                  "time": "20:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18737/"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "picturehouse",
           "name": "Hackney Picturehouse",
           "subtitle": "Mare Street, Hackney",
           "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Avengers: Doomsday",
+              "sort_key": "avengers: doomsday",
+              "match_key": "avengers doomsday",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018614",
+              "showtimes": [
+                {
+                  "time": "10:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111522/seats"
+                },
+                {
+                  "time": "13:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111516/seats"
+                },
+                {
+                  "time": "15:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111515/seats"
+                },
+                {
+                  "time": "19:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111523/seats"
+                }
+              ]
+            },
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018854",
+              "showtimes": [
+                {
+                  "time": "12:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111518/seats"
+                },
+                {
+                  "time": "19:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111525/seats"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018566",
+              "showtimes": [
+                {
+                  "time": "10:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111514/seats"
+                },
+                {
+                  "time": "12:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111519/seats"
+                },
+                {
+                  "time": "15:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111529/seats"
+                },
+                {
+                  "time": "18:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111526/seats"
+                }
+              ]
+            },
+            {
+              "title": "Fatherland",
+              "sort_key": "fatherland",
+              "match_key": "fatherland",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018642",
+              "showtimes": [
+                {
+                  "time": "10:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111584/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Bola Negra",
+              "sort_key": "la bola negra",
+              "match_key": "la bola negra",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018749",
+              "showtimes": [
+                {
+                  "time": "15:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111530/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019031",
+              "showtimes": [
+                {
+                  "time": "16:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111528/seats"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018940",
+              "showtimes": [
+                {
+                  "time": "13:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111517/seats"
+                },
+                {
+                  "time": "16:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111527/seats"
+                },
+                {
+                  "time": "19:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111531/seats"
+                }
+              ]
+            },
+            {
+              "title": "Stick Man",
+              "sort_key": "stick man",
+              "match_key": "stick man",
+              "poster": "posters/473e827d-26d240.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00005403",
+              "showtimes": [
+                {
+                  "time": "10:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111521/seats"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019018",
+              "showtimes": [
+                {
+                  "time": "11:15",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111013/seats"
+                },
+                {
+                  "time": "14:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111012/seats"
+                },
+                {
+                  "time": "16:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111011/seats"
+                },
+                {
+                  "time": "19:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111010/seats"
+                }
+              ]
+            },
+            {
+              "title": "Wildwood",
+              "sort_key": "wildwood",
+              "match_key": "wildwood",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018429",
+              "showtimes": [
+                {
+                  "time": "10:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111513/seats"
+                }
+              ]
+            },
+            {
+              "title": "You Can See Everything",
+              "sort_key": "you can see everything",
+              "match_key": "you can see everything",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018905",
+              "showtimes": [
+                {
+                  "time": "11:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111520/seats"
+                },
+                {
+                  "time": "19:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111524/seats"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "rio",
           "name": "Rio Cinema",
           "subtitle": "Kingsland Road, Hackney",
           "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "COWARD",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471901",
+              "showtimes": [
+                {
+                  "time": "14:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472027.TcsSection_1299"
+                },
+                {
+                  "time": "17:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472029.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "PAPER TIGER",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 114,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471887",
+              "showtimes": [
+                {
+                  "time": "20:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472031.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "WERWULF",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471625",
+              "showtimes": [
+                {
+                  "time": "13:45",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472015.TcsSection_936"
+                },
+                {
+                  "time": "16:30",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472017.TcsSection_936"
+                },
+                {
+                  "time": "19:20",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472019.TcsSection_936"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "vue",
           "name": "Vue Westfield Stratford",
           "subtitle": "Westfield Stratford City",
           "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
+          "status": "error",
+          "error": "RuntimeError: Vue website blocked GitHub's cloud server with a Cloudflare bot check (Turnstile).",
           "films": []
         }
       ]
@@ -323,35 +2601,468 @@
           "name": "The Castle Cinema",
           "subtitle": "Chatsworth Road, Hackney",
           "website": "https://thecastlecinema.com/calendar/",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://thecastlecinema.com/programme/116427/coward/",
+              "showtimes": [
+                {
+                  "time": "10:10",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18740/"
+                },
+                {
+                  "time": "15:20",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18744/"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "12A",
+              "runtime_mins": 150,
+              "url": "https://thecastlecinema.com/programme/105951/dune-part-three/",
+              "showtimes": [
+                {
+                  "time": "15:15",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18743/"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 145,
+              "url": "https://thecastlecinema.com/programme/117247/la-gradiva/",
+              "showtimes": [
+                {
+                  "time": "18:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18745/"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 115,
+              "url": "https://thecastlecinema.com/programme/116497/paper-tiger/",
+              "showtimes": [
+                {
+                  "time": "12:50",
+                  "format": "Sold out · SUB",
+                  "url": "https://thecastlecinema.com/bookings/18742/"
+                },
+                {
+                  "time": "21:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18748/"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://thecastlecinema.com/programme/112567/werwulf/",
+              "showtimes": [
+                {
+                  "time": "10:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18739/"
+                },
+                {
+                  "time": "12:40",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18741/"
+                },
+                {
+                  "time": "18:15",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18746/"
+                },
+                {
+                  "time": "20:50",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18747/"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "picturehouse",
           "name": "Hackney Picturehouse",
           "subtitle": "Mare Street, Hackney",
           "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Avengers: Doomsday",
+              "sort_key": "avengers: doomsday",
+              "match_key": "avengers doomsday",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018614",
+              "showtimes": [
+                {
+                  "time": "14:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111489/seats"
+                },
+                {
+                  "time": "17:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111487/seats"
+                },
+                {
+                  "time": "20:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111493/seats"
+                }
+              ]
+            },
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018854",
+              "showtimes": [
+                {
+                  "time": "15:15",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111495/seats"
+                },
+                {
+                  "time": "20:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111492/seats"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018566",
+              "showtimes": [
+                {
+                  "time": "13:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111488/seats"
+                },
+                {
+                  "time": "17:15",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111490/seats"
+                },
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111486/seats"
+                }
+              ]
+            },
+            {
+              "title": "Fatherland",
+              "sort_key": "fatherland",
+              "match_key": "fatherland",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018642",
+              "showtimes": [
+                {
+                  "time": "12:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111585/seats"
+                }
+              ]
+            },
+            {
+              "title": "Ink + Q&A with Danny Boyle + Jack O'Connell - Live Broadcast",
+              "sort_key": "ink + q&a with danny boyle + jack o'connell - live broadcast",
+              "match_key": "ink",
+              "poster": "posters/ec437ab6-5fa1fd.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019076",
+              "showtimes": [
+                {
+                  "time": "18:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111243/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Bola Negra",
+              "sort_key": "la bola negra",
+              "match_key": "la bola negra",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018749",
+              "showtimes": [
+                {
+                  "time": "13:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111498/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019031",
+              "showtimes": [
+                {
+                  "time": "17:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111581/seats"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018940",
+              "showtimes": [
+                {
+                  "time": "12:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111497/seats"
+                },
+                {
+                  "time": "18:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111496/seats"
+                },
+                {
+                  "time": "20:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111491/seats"
+                }
+              ]
+            },
+            {
+              "title": "Stick Man",
+              "sort_key": "stick man",
+              "match_key": "stick man",
+              "poster": "posters/473e827d-26d240.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00005403",
+              "showtimes": [
+                {
+                  "time": "12:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111582/seats"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019018",
+              "showtimes": [
+                {
+                  "time": "13:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111579/seats"
+                },
+                {
+                  "time": "15:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111580/seats"
+                },
+                {
+                  "time": "17:15",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111015/seats"
+                },
+                {
+                  "time": "20:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111016/seats"
+                }
+              ]
+            },
+            {
+              "title": "You Can See Everything",
+              "sort_key": "you can see everything",
+              "match_key": "you can see everything",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018905",
+              "showtimes": [
+                {
+                  "time": "13:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111494/seats"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "rio",
           "name": "Rio Cinema",
           "subtitle": "Kingsland Road, Hackney",
           "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Carers &amp; Babies: COWARD",
+              "sort_key": "carers &amp; babies: coward",
+              "match_key": "carers and amp babies coward",
+              "poster": "posters/4b841f97-9ea39c.jpg",
+              "poster_source": "rio",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3472082",
+              "showtimes": [
+                {
+                  "time": "11:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472109.TcsSection_936"
+                }
+              ]
+            },
+            {
+              "title": "COWARD",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471901",
+              "showtimes": [
+                {
+                  "time": "15:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472111.TcsSection_936"
+                },
+                {
+                  "time": "18:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472052.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "PAPER TIGER",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 114,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471887",
+              "showtimes": [
+                {
+                  "time": "15:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472056.TcsSection_1299"
+                },
+                {
+                  "time": "20:35",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472054.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "WERWULF",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471625",
+              "showtimes": [
+                {
+                  "time": "18:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472048.TcsSection_936"
+                },
+                {
+                  "time": "20:50",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472050.TcsSection_936"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "vue",
           "name": "Vue Westfield Stratford",
           "subtitle": "Westfield Stratford City",
           "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
+          "status": "error",
+          "error": "RuntimeError: Vue website blocked GitHub's cloud server with a Cloudflare bot check (Turnstile).",
           "films": []
         }
       ]
@@ -366,35 +3077,380 @@
           "name": "The Castle Cinema",
           "subtitle": "Chatsworth Road, Hackney",
           "website": "https://thecastlecinema.com/calendar/",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://thecastlecinema.com/programme/116427/coward/",
+              "showtimes": [
+                {
+                  "time": "10:10",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18749/show"
+                },
+                {
+                  "time": "21:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18757/"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 145,
+              "url": "https://thecastlecinema.com/programme/117247/la-gradiva/",
+              "showtimes": [
+                {
+                  "time": "18:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18754/"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 115,
+              "url": "https://thecastlecinema.com/programme/116497/paper-tiger/",
+              "showtimes": [
+                {
+                  "time": "12:50",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/free-guest/18751/show"
+                },
+                {
+                  "time": "18:15",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18755/"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://thecastlecinema.com/programme/112567/werwulf/",
+              "showtimes": [
+                {
+                  "time": "11:00",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/interstitial/parent-baby/18750/show"
+                },
+                {
+                  "time": "14:30",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18752/"
+                },
+                {
+                  "time": "15:20",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18753/"
+                },
+                {
+                  "time": "20:45",
+                  "format": "Sold out",
+                  "url": "https://thecastlecinema.com/bookings/18756/"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "picturehouse",
           "name": "Hackney Picturehouse",
           "subtitle": "Mare Street, Hackney",
           "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Avengers: Doomsday",
+              "sort_key": "avengers: doomsday",
+              "match_key": "avengers doomsday",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018614",
+              "showtimes": [
+                {
+                  "time": "13:45",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111535/seats"
+                },
+                {
+                  "time": "17:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111534/seats"
+                },
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111536/seats"
+                }
+              ]
+            },
+            {
+              "title": "Coward",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018854",
+              "showtimes": [
+                {
+                  "time": "14:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111541/seats"
+                },
+                {
+                  "time": "20:50",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111543/seats"
+                }
+              ]
+            },
+            {
+              "title": "Dune: Part Three",
+              "sort_key": "dune: part three",
+              "match_key": "dune part 3",
+              "poster": "posters/c7e2f30b-40a98b.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018566",
+              "showtimes": [
+                {
+                  "time": "14:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111532/seats"
+                },
+                {
+                  "time": "17:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111540/seats"
+                },
+                {
+                  "time": "20:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111533/seats"
+                }
+              ]
+            },
+            {
+              "title": "The History of Concrete",
+              "sort_key": "history of concrete",
+              "match_key": "history of concrete",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018985",
+              "showtimes": [
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-110694/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Bola Negra",
+              "sort_key": "la bola negra",
+              "match_key": "la bola negra",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018749",
+              "showtimes": [
+                {
+                  "time": "13:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111545/seats"
+                }
+              ]
+            },
+            {
+              "title": "La Gradiva",
+              "sort_key": "la gradiva",
+              "match_key": "la gradiva",
+              "poster": "posters/ed420e1b-9ac875.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019031",
+              "showtimes": [
+                {
+                  "time": "17:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111542/seats"
+                }
+              ]
+            },
+            {
+              "title": "Paper Tiger",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018940",
+              "showtimes": [
+                {
+                  "time": "14:20",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111539/seats"
+                },
+                {
+                  "time": "17:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111537/seats"
+                },
+                {
+                  "time": "20:10",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111538/seats"
+                }
+              ]
+            },
+            {
+              "title": "Werwulf",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00019018",
+              "showtimes": [
+                {
+                  "time": "14:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111017/seats"
+                },
+                {
+                  "time": "17:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111018/seats"
+                },
+                {
+                  "time": "20:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111019/seats"
+                }
+              ]
+            },
+            {
+              "title": "You Can See Everything",
+              "sort_key": "you can see everything",
+              "match_key": "you can see everything",
+              "poster": null,
+              "poster_source": null,
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018905",
+              "showtimes": [
+                {
+                  "time": "17:00",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111544/seats"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "rio",
           "name": "Rio Cinema",
           "subtitle": "Kingsland Road, Hackney",
           "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
-          "films": []
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "COWARD",
+              "sort_key": "coward",
+              "match_key": "coward",
+              "poster": "posters/7dfdacd3-841b1e.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 127,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471901",
+              "showtimes": [
+                {
+                  "time": "18:15",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472063.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "PAPER TIGER",
+              "sort_key": "paper tiger",
+              "match_key": "paper tiger",
+              "poster": "posters/d844b377-380e83.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 114,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471887",
+              "showtimes": [
+                {
+                  "time": "20:50",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472065.TcsSection_1299"
+                }
+              ]
+            },
+            {
+              "title": "WERWULF",
+              "sort_key": "werwulf",
+              "match_key": "werwulf",
+              "poster": "posters/9bf62b41-714dc0.jpg",
+              "poster_source": "castle",
+              "certificate": "15",
+              "runtime_mins": 120,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471625",
+              "showtimes": [
+                {
+                  "time": "19:00",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472061.TcsSection_936"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "vue",
           "name": "Vue Westfield Stratford",
           "subtitle": "Westfield Stratford City",
           "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-          "status": "empty",
-          "error": "No screenings found in the next 8 days.",
+          "status": "error",
+          "error": "RuntimeError: Vue website blocked GitHub's cloud server with a Cloudflare bot check (Turnstile).",
           "films": []
         }
       ]
