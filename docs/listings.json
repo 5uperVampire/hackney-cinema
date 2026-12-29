@@ -1,0 +1,49 @@
+{
+  "generated_at": null,
+  "timezone": "Europe/London",
+  "date_range": [],
+  "status": "awaiting_first_scrape",
+  "cinemas_meta": [
+    {
+      "id": "castle",
+      "name": "The Castle Cinema",
+      "sort_name": "castle cinema",
+      "subtitle": "Chatsworth Road, Hackney",
+      "website": "https://thecastlecinema.com/calendar/",
+      "status": "pending",
+      "error": null,
+      "film_count": 0
+    },
+    {
+      "id": "picturehouse",
+      "name": "Hackney Picturehouse",
+      "sort_name": "hackney picturehouse",
+      "subtitle": "Mare Street, Hackney",
+      "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
+      "status": "pending",
+      "error": null,
+      "film_count": 0
+    },
+    {
+      "id": "rio",
+      "name": "Rio Cinema",
+      "sort_name": "rio cinema",
+      "subtitle": "Kingsland Road, Hackney",
+      "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
+      "status": "pending",
+      "error": null,
+      "film_count": 0
+    },
+    {
+      "id": "vue",
+      "name": "Vue Westfield Stratford",
+      "sort_name": "vue westfield stratford",
+      "subtitle": "Westfield Stratford City",
+      "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
+      "status": "pending",
+      "error": null,
+      "film_count": 0
+    }
+  ],
+  "days": []
+}

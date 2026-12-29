@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hackney Cinema Data Feed</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #141416; color: #f4f2ee; margin: 0; padding: 32px 20px; line-height: 1.5; }
+    main { max-width: 640px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    .meta { color: #b7b3ab; margin-bottom: 24px; }
+    .card { background: #1e1f24; border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; border-left: 5px solid #e5be62; }
+    .castle { border-color: #e5be62; }
+    .picturehouse { border-color: #f4789c; }
+    .rio { border-color: #f48c72; }
+    .vue { border-color: #f57c20; }
+    a { color: #8ecae6; }
+    code { background: #2a2c33; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hackney Cinema — Data Feed</h1>
+    <p class="meta" id="summary">Loading status from <code>listings.json</code>…</p>
+    <div id="cinemas"></div>
+    <p><a href="listings.json">Open raw listings.json</a></p>
+  </main>
+  <script>
+    fetch('listings.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(data => {
+        const summary = document.getElementById('summary');
+        const box = document.getElementById('cinemas');
+        if (!data.generated_at) {
+          summary.textContent = 'Waiting for the first GitHub Actions scrape to run.';
+        } else {
+          const dt = new Date(data.generated_at).toLocaleString('en-GB', { timeZone: 'Europe/London' });
+          summary.textContent = `Last updated: ${dt} (${data.date_range.length} days loaded)`;
+        }
+        (data.cinemas_meta || []).forEach(c => {
+          const el = document.createElement('div');
+          el.className = `card ${c.id}`;
+          el.innerHTML = `<strong>${c.name}</strong> — ${c.status}` +
+            (c.film_count ? ` (${c.film_count} unique film entries)` : '') +
+            (c.error ? `<br><small>${c.error}</small>` : '');
+          box.appendChild(el);
+        });
+      })
+      .catch(err => {
+        document.getElementById('summary').textContent = 'Could not load listings.json: ' + err;
+      });
+  </script>
+</body>
+</html>
