@@ -24,13 +24,33 @@ MIN_IMAGE_WIDTH = 100
 MAX_IMAGE_WIDTH = 480
 
 
-def _looks_like_placeholder(url: str) -> bool:
+def _looks_like_bad_image(url: str) -> bool:
     u = url.lower()
-    return any(tok in u for tok in ("placeholder", "default-poster", "no-image", "blank.", "spacer."))
+    return any(
+        tok in u
+        for tok in (
+            "placeholder",
+            "default-poster",
+            "no-image",
+            "icon-no-image",
+            "blank.",
+            "spacer.",
+            "/bbfc/",
+            "bbfc_",
+            "film-rating",
+            "/static/images/menu",
+            "/static/images/cross",
+            "instagram",
+            "facebook",
+            "twitter",
+            "logo",
+        )
+    )
 
 
-def _download_and_optimize(url: str, referer: str, out_dir: str, match_key: str) -> Optional[str]:
-    if not url or not url.startswith(("http://", "https://")) or _looks_like_placeholder(url):
+def _fetch_optimized_bytes(url: str, referer: str) -> Optional[tuple[bytes, bool]]:
+    """Download image URL, optimize to JPEG bytes, return (jpeg_bytes, is_portrait)."""
+    if not url or not url.startswith(("http://", "https://")) or _looks_like_bad_image(url):
         return None
     headers = dict(BROWSER_HEADERS)
     if referer:
@@ -46,7 +66,7 @@ def _download_and_optimize(url: str, referer: str, out_dir: str, match_key: str)
         img = Image.open(io.BytesIO(resp.content))
         if img.width < MIN_IMAGE_WIDTH or img.height < MIN_IMAGE_WIDTH:
             return None
-        # Convert RGBA/P onto a clean dark backing before saving as JPEG
+        is_portrait = img.height >= img.width * 1.05
         if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
             bg = Image.new("RGB", img.size, (20, 20, 22))
             rgba = img.convert("RGBA")
@@ -60,19 +80,21 @@ def _download_and_optimize(url: str, referer: str, out_dir: str, match_key: str)
             img = img.resize((MAX_IMAGE_WIDTH, new_h), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
         img.save(buf, format="JPEG", quality=82, optimize=True)
-        data = buf.getvalue()
-        # Hash content + match_key so Coil automatically refreshes if poster artwork changes
-        key_hash = hashlib.sha1(match_key.encode("utf-8")).hexdigest()[:8]
-        img_hash = hashlib.sha1(data).hexdigest()[:6]
-        filename = f"{key_hash}-{img_hash}.jpg"
-        os.makedirs(out_dir, exist_ok=True)
-        out_path = os.path.join(out_dir, filename)
-        with open(out_path, "wb") as f:
-            f.write(data)
-        return f"posters/{filename}"
+        return buf.getvalue(), is_portrait
     except Exception as exc:
         print(f"  [artwork] Failed downloading {url}: {exc}")
         return None
+
+
+def _save_jpeg(data: bytes, out_dir: str, match_key: str) -> str:
+    key_hash = hashlib.sha1(match_key.encode("utf-8")).hexdigest()[:8]
+    img_hash = hashlib.sha1(data).hexdigest()[:6]
+    filename = f"{key_hash}-{img_hash}.jpg"
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, filename)
+    with open(out_path, "wb") as f:
+        f.write(data)
+    return f"posters/{filename}"
 
 
 def _tmdb_fallback(title: str, api_key: str) -> Optional[str]:
@@ -97,48 +119,62 @@ def _tmdb_fallback(title: str, api_key: str) -> Optional[str]:
 
 def resolve_and_share_artwork(cinema_entries: dict[str, list], cinema_sites: dict[str, str], posters_dir: str) -> set[str]:
     """
-    Collect poster URL candidates across all 4 cinemas keyed by normalized match_key.
-    Download one optimized JPEG per film and share it across every venue showing it.
-    Returns set of referenced filenames inside posters_dir.
+    Collect candidate poster URLs across all 4 cinemas keyed by normalized match_key.
+    Prefer portrait posters (matching the app's 2:3 slots) and reuse one JPEG across venues.
     """
-    candidates: dict[str, list[tuple[str, str, str]]] = {}  # match_key -> [(cinema_id, url, title)]
+    candidates: dict[str, list[tuple[str, str, str]]] = {}
+    all_keys: dict[str, str] = {}
+
     for cid, entries in cinema_entries.items():
         for entry in entries:
             mk = entry.match_key_val
             if not mk:
                 continue
-            if entry.poster_url:
+            if mk not in all_keys:
+                all_keys[mk] = entry.title
+            for url in entry.all_poster_urls():
                 bucket = candidates.setdefault(mk, [])
-                if not any(u == entry.poster_url for _, u, _ in bucket):
-                    bucket.append((cid, entry.poster_url, entry.title))
+                if not any(u == url for _, u, _ in bucket):
+                    bucket.append((cid, url, entry.title))
 
     tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
-    resolved: dict[str, tuple[str, str]] = {}  # match_key -> (relative_path, source_cinema_id)
+    url_cache: dict[str, Optional[tuple[bytes, bool]]] = {}
+    resolved: dict[str, tuple[str, str]] = {}
     referenced_files: set[str] = set()
 
-    # Track titles for optional TMDB fallback when no cinema provided a working poster
-    all_keys: dict[str, str] = {}
-    for entries in cinema_entries.values():
-        for entry in entries:
-            if entry.match_key_val and entry.match_key_val not in all_keys:
-                all_keys[entry.match_key_val] = entry.title
-
     for mk, sample_title in all_keys.items():
+        best_landscape: Optional[tuple[bytes, str]] = None
+        picked: Optional[tuple[bytes, str]] = None
+
         for cid, url, _ in candidates.get(mk, []):
-            rel = _download_and_optimize(url, cinema_sites.get(cid, ""), posters_dir, mk)
-            if rel:
-                resolved[mk] = (rel, cid)
-                referenced_files.add(os.path.basename(rel))
+            if url not in url_cache:
+                url_cache[url] = _fetch_optimized_bytes(url, cinema_sites.get(cid, ""))
+            res = url_cache[url]
+            if not res:
+                continue
+            data, is_portrait = res
+            if is_portrait:
+                picked = (data, cid)
                 break
-        if mk not in resolved and tmdb_key:
+            if best_landscape is None:
+                best_landscape = (data, cid)
+
+        if picked is None and tmdb_key:
             tmdb_url = _tmdb_fallback(sample_title, tmdb_key)
             if tmdb_url:
-                rel = _download_and_optimize(tmdb_url, "https://www.themoviedb.org/", posters_dir, mk)
-                if rel:
-                    resolved[mk] = (rel, "tmdb")
-                    referenced_files.add(os.path.basename(rel))
+                if tmdb_url not in url_cache:
+                    url_cache[tmdb_url] = _fetch_optimized_bytes(tmdb_url, "https://www.themoviedb.org/")
+                res = url_cache[tmdb_url]
+                if res:
+                    picked = (res[0], "tmdb")
 
-    # Apply shared artwork back onto every cinema entry
+        final = picked or best_landscape
+        if final:
+            data, src_cid = final
+            rel = _save_jpeg(data, posters_dir, mk)
+            resolved[mk] = (rel, src_cid)
+            referenced_files.add(os.path.basename(rel))
+
     matched = 0
     for cid, entries in cinema_entries.items():
         for entry in entries:

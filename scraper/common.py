@@ -57,17 +57,23 @@ _WORD_NUMERALS = {
     "x": "10",
 }
 
+_MONTHS = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
 _NOISE_PREFIX_RE = re.compile(
-    r"^(?:preview|q&a|special screening|silver screen|parent\s*&\s*baby|"
-    r"parent and baby|toddler time|autism friendly|subtitled|captioned|"
-    r"relaxed screening|dementia friendly|watch party|members['’]? screening|"
-    r"classic|restoration|4k restoration)\s*[:\-–—]\s*",
+    r"^(?:preview|q&a|special screening|silver screenings?|parent\s*&\s*baby|"
+    r"parent and baby|carers\s*(?:&|and)\s*babies|toddler time|autism friendly|"
+    r"subtitled|captioned|relaxed screening|dementia friendly|watch party|"
+    r"members['’]? screening|family flicks|kids club|classic|restoration|"
+    r"4k restoration|nt live|roh live|met opera)\s*[:\-–—]\s*",
     re.IGNORECASE,
 )
 
 _TRAILING_TAG_RE = re.compile(
     r"\s*[\(\[](?:q&a|subtitled|subs|captioned|hoh|ad|relaxed|parent\s*&\s*baby|"
-    r"silver screen|autism friendly|35mm|70mm|4k|imax|2d|3d|4dx|vip|preview|"
+    r"silver screenings?|autism friendly|35mm|70mm|4k|imax|2d|3d|4dx|vip|preview|"
     r"encore|live|recorded|u|pg|12a|12|15|18|r18|tbc|\d{4})[\)\]]\s*",
     re.IGNORECASE,
 )
@@ -81,11 +87,9 @@ def get_8_day_window(now: Optional[datetime] = None) -> list[date]:
 
 def format_day_label(d: date, today: date) -> tuple[str, str]:
     """Return (primary_label, short_date) e.g. ('Today', 'Tue 29 Dec')."""
-    short = d.strftime("%a %-d %b") if hasattr(d, "strftime") else d.isoformat()
     try:
         short = d.strftime("%a %-d %b")
     except ValueError:
-        # Windows fallback if %-d isn't supported
         short = f"{d.strftime('%a')} {d.day} {d.strftime('%b')}"
     diff = (d - today).days
     if diff == 0:
@@ -107,9 +111,8 @@ def sort_key(title: str) -> str:
 
 
 def clean_display_title(raw_title: str) -> str:
-    """Tidy whitespace and collapse obvious cinema noise prefixes for display."""
-    t = re.sub(r"\s+", " ", (raw_title or "")).strip()
-    return t
+    """Tidy whitespace in film titles."""
+    return re.sub(r"\s+", " ", (raw_title or "")).strip()
 
 
 def normalize_match_key(title: str) -> str:
@@ -118,30 +121,23 @@ def normalize_match_key(title: str) -> str:
     Example: 'DUNE: PART 3' and 'Dune: Part Three' -> 'dune part 3'.
     """
     t = (title or "").strip()
-    # Strip leading prefixes like 'Silver Screen:' repeatedly
     for _ in range(3):
         updated = _NOISE_PREFIX_RE.sub("", t).strip()
         if updated == t:
             break
         t = updated
-    # Strip common parenthetical/bracketed tags
     t = _TRAILING_TAG_RE.sub(" ", t)
-    # Remove trailing '+ Q&A' or 'with Q&A'
     t = re.sub(r"\s+(?:\+|with)\s+q&a.*$", "", t, flags=re.IGNORECASE)
-    # Remove trailing certificate tokens or 4K/35mm/IMAX/2D/3D suffixes
+    t = re.sub(r"\s+[-–—]\s+(?:preview|q&a|special screening).*$", "", t, flags=re.IGNORECASE)
     t = re.sub(r"\s+(?:2d|3d|imax|4k|35mm|70mm)$", "", t, flags=re.IGNORECASE)
-    # Lowercase and replace '&' with 'and'
     t = t.lower().replace("&", " and ")
-    # Strip leading articles
     t = strip_leading_article(t)
-    # Strip apostrophes and replace non-alphanumeric with space
     t = re.sub(r"['’`]", "", t)
     t = re.sub(r"[^a-z0-9]+", " ", t)
     tokens = t.split()
     normalized_tokens = []
     for tok in tokens:
         if tok in _WORD_NUMERALS:
-            # Convert 'part three' / 'part iii' to 'part 3', or trailing numeral word
             if normalized_tokens and normalized_tokens[-1] in {"part", "chapter", "vol", "volume", "act"}:
                 normalized_tokens.append(_WORD_NUMERALS[tok])
             elif tok in {"ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"}:
@@ -160,13 +156,133 @@ def sorted_cinemas_config() -> list[dict]:
     return sorted(CINEMAS_CONFIG, key=lambda c: sort_key(c["name"]))
 
 
-def normalize_time_hhmm(raw: str) -> Optional[str]:
-    """Parse '7:30pm', '19.30', '19:30' etc. into 24-hour 'HH:MM'."""
-    if not raw:
+def parse_flexible_date(raw: str, target_dates: list[date]) -> Optional[date]:
+    """
+    Parse dates from ISO ('2026-12-29', '2026-12-29T14:30:00'), ASP.NET '/Date(ms)/',
+    UK numeric ('29/12/2026'), compact ('20261229'), or human ('Tue, 29 Dec', 'Fri 01 Jan').
+    Returns a date only if it falls inside target_dates.
+    """
+    if raw is None:
         return None
-    s = raw.strip().lower()
-    m = re.search(r"(\d{1,2})[:.](\d{2})\s*(am|pm)?", s)
+    s = str(raw).strip()
+    if not s:
+        return None
+    target_set = set(target_dates)
+    lookup_md = {(d.month, d.day): d for d in target_dates}
+
+    # ASP.NET JSON date: /Date(1798554600000)/
+    ms_m = re.search(r"/Date\((-?\d+)(?:[+-]\d{4})?\)/", s)
+    if ms_m:
+        try:
+            dt = datetime.fromtimestamp(int(ms_m.group(1)) / 1000.0, tz=LONDON_TZ)
+            return dt.date() if dt.date() in target_set else None
+        except (ValueError, OSError):
+            return None
+
+    low = s.lower()
+    if "today" in low and target_dates:
+        return target_dates[0]
+    if "tomorrow" in low and len(target_dates) > 1:
+        return target_dates[1]
+
+    # ISO YYYY-MM-DD
+    iso_m = re.search(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if iso_m:
+        try:
+            d = date(int(iso_m.group(1)), int(iso_m.group(2)), int(iso_m.group(3)))
+            return d if d in target_set else None
+        except ValueError:
+            pass
+
+    # UK DD/MM/YYYY or DD-MM-YYYY
+    uk_m = re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})\b", s)
+    if uk_m:
+        day_num, mon, yr = int(uk_m.group(1)), int(uk_m.group(2)), int(uk_m.group(3))
+        if yr < 100:
+            yr += 2000
+        try:
+            d = date(yr, mon, day_num)
+            return d if d in target_set else None
+        except ValueError:
+            pass
+
+    # Compact YYYYMMDD
+    comp_m = re.fullmatch(r"(\d{4})(\d{2})(\d{2})", s)
+    if comp_m:
+        try:
+            d = date(int(comp_m.group(1)), int(comp_m.group(2)), int(comp_m.group(3)))
+            return d if d in target_set else None
+        except ValueError:
+            pass
+
+    # Human '29 Dec', 'Tue, 29 Dec', '29th December 2026'
+    dm = re.search(
+        r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\b(?:\s+(\d{4}))?",
+        s,
+        re.IGNORECASE,
+    )
+    if dm:
+        day_num = int(dm.group(1))
+        mon = _MONTHS[dm.group(2)[:3].lower()]
+        if dm.group(3):
+            try:
+                d = date(int(dm.group(3)), mon, day_num)
+                return d if d in target_set else None
+            except ValueError:
+                return None
+        return lookup_md.get((mon, day_num))
+
+    # US/human 'Dec 29'
+    md = re.search(
+        r"\b(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:\s*,?\s*(\d{4}))?",
+        s,
+        re.IGNORECASE,
+    )
+    if md:
+        mon = _MONTHS[md.group(1)[:3].lower()]
+        day_num = int(md.group(2))
+        if md.group(3):
+            try:
+                d = date(int(md.group(3)), mon, day_num)
+                return d if d in target_set else None
+            except ValueError:
+                return None
+        return lookup_md.get((mon, day_num))
+
+    return None
+
+
+def normalize_time_hhmm(raw: str, allow_compact: bool = False) -> Optional[str]:
+    """Parse '7:30pm', '19.30', '19:30:00', '2026-12-29T19:30:00', or '/Date(ms)/' into 'HH:MM'."""
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if not s:
+        return None
+
+    ms_m = re.search(r"/Date\((-?\d+)(?:[+-]\d{4})?\)/", s)
+    if ms_m:
+        try:
+            dt = datetime.fromtimestamp(int(ms_m.group(1)) / 1000.0, tz=LONDON_TZ)
+            return dt.strftime("%H:%M")
+        except (ValueError, OSError):
+            return None
+
+    iso_dt = re.search(r"T(\d{2}):(\d{2})(?::\d{2})?", s)
+    if iso_dt:
+        h, m = int(iso_dt.group(1)), int(iso_dt.group(2))
+        if 0 <= h <= 23 and 0 <= m <= 59:
+            return f"{h:02d}:{m:02d}"
+
+    sl = s.lower()
+    m = re.search(r"\b(\d{1,2})[:.](\d{2})(?::\d{2})?\s*(am|pm)?\b", sl)
     if not m:
+        if allow_compact:
+            cm = re.fullmatch(r"(\d{2})(\d{2})", sl)
+            if cm:
+                h, mn = int(cm.group(1)), int(cm.group(2))
+                if 0 <= h <= 23 and 0 <= mn <= 59:
+                    return f"{h:02d}:{mn:02d}"
         return None
     hour, minute, meridiem = int(m.group(1)), int(m.group(2)), m.group(3)
     if minute > 59:
@@ -187,11 +303,13 @@ def extract_cert_and_runtime(text: str) -> tuple[str, Optional[int]]:
     if cm:
         cert = cm.group(1)
     runtime = None
-    hm = re.search(r"(\d+)\s*h(?:r|rs|our|ours)?\s*(\d+)?\s*m?", text or "", re.IGNORECASE)
+    hm = re.search(r"\b(\d+)\s*h(?:r|rs|our|ours)?\s*(\d{1,2})?\s*m?\b", text or "", re.IGNORECASE)
     if hm:
-        runtime = int(hm.group(1)) * 60 + (int(hm.group(2)) if hm.group(2) else 0)
-    else:
-        mm = re.search(r"(\d{2,3})\s*(?:min|mins|minute|minutes|m)\b", text or "", re.IGNORECASE)
+        val = int(hm.group(1)) * 60 + (int(hm.group(2)) if hm.group(2) else 0)
+        if 30 <= val <= 400:
+            runtime = val
+    if runtime is None:
+        mm = re.search(r"\b(\d{2,3})\s*(?:min|mins|minute|minutes|m)\b", text or "", re.IGNORECASE)
         if mm:
             val = int(mm.group(1))
             if 30 <= val <= 400:
@@ -212,6 +330,7 @@ class FilmEntry:
     title: str
     url: str = ""
     poster_url: Optional[str] = None
+    poster_candidates: list[str] = field(default_factory=list)
     certificate: str = ""
     runtime_mins: Optional[int] = None
     showtimes: list[Showtime] = field(default_factory=list)
@@ -225,3 +344,12 @@ class FilmEntry:
     @property
     def match_key_val(self) -> str:
         return normalize_match_key(self.title)
+
+    def all_poster_urls(self) -> list[str]:
+        urls: list[str] = []
+        if self.poster_url:
+            urls.append(self.poster_url)
+        for u in self.poster_candidates:
+            if u and u not in urls:
+                urls.append(u)
+        return urls
