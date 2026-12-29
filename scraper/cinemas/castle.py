@@ -28,6 +28,10 @@ HEADERS = {
     "Accept-Language": "en-GB,en;q=0.9",
 }
 
+_SOLD_OUT_CLASSES = {"sold-out", "soldout", "is-sold-out", "full", "no-seats"}
+_FEW_LEFT_CLASSES = {"last-few", "few-left", "limited", "selling-fast"}
+_HIDDEN_CLASSES = {"hidden", "d-none", "hide", "sr-only", "visually-hidden", "invisible"}
+
 
 def _largest_srcset_url(srcset: str) -> Optional[str]:
     if not srcset:
@@ -112,21 +116,65 @@ def _extract_tile_cert(tile: Tag) -> str:
     return ""
 
 
-def _extract_showtime_format(btn: Tag, btn_text: str) -> str:
-    low = btn_text.lower()
-    cls = " ".join(btn.get("class") or []).lower()
+def _is_tag_hidden(tag: Tag) -> bool:
+    if tag.get("hidden") is not None:
+        return True
+    if str(tag.get("aria-hidden") or "").lower() == "true":
+        return True
+    cls = {c.lower() for c in (tag.get("class") or [])}
+    if cls & _HIDDEN_CLASSES:
+        return True
+    style = str(tag.get("style") or "").lower()
+    if re.search(r"display\s*:\s*none|visibility\s*:\s*hidden", style):
+        return True
+    return False
+
+
+def _extract_showtime_status_and_format(btn: Tag) -> tuple[bool, bool, str]:
+    """
+    Return (sold_out, sold_out_known, format_tags).
+    FIX: The Castle Cinema places BOTH 'sold out' and '(last few seats)' template labels
+    inside performance buttons and toggles visibility with CSS. Checking raw get_text()
+    falsely marked EVERY screening as sold out. Rely on explicit CSS classes and visible
+    spans only — and never treat 'off-sale'/'inactive' alone as sold out.
+    """
+    cls = {c.lower() for c in (btn.get("class") or [])}
+    raw_low = btn.get_text(" ", strip=True).lower()
+    has_both_template_labels = ("sold out" in raw_low) and ("last few" in raw_low)
+
+    sold_out = bool(cls & _SOLD_OUT_CLASSES)
+    sold_out_known = sold_out
     tags: list[str] = []
-    if "sold out" in low or "sold-out" in cls:
-        tags.append("Sold out")
-    elif "last few" in low:
+
+    if cls & _FEW_LEFT_CLASSES:
         tags.append("Few left")
-    if re.search(r"\bsubtitled\b|\bsubs\b|\bhoh\b|\bcaptioned\b", low):
+        sold_out_known = True
+
+    if not has_both_template_labels:
+        # Safe to inspect non-hidden child spans when template dual-labels aren't present
+        visible_parts: list[str] = []
+        for child in btn.find_all(["span", "small", "em", "strong", "div"]):
+            if not _is_tag_hidden(child):
+                visible_parts.append(child.get_text(" ", strip=True).lower())
+        visible_text = " ".join(visible_parts)
+        if not sold_out and "sold out" in visible_text:
+            sold_out = True
+            sold_out_known = True
+        if "last few" in visible_text and "Few left" not in tags:
+            tags.append("Few left")
+            sold_out_known = True
+    else:
+        # When both labels exist in DOM, we know the button is NOT sold out unless it carries a sold-out class
+        if not sold_out:
+            sold_out_known = True
+
+    if re.search(r"\bsubtitled\b|\bsubs\b|\bhoh\b|\bcaptioned\b", raw_low):
         tags.append("SUB")
-    elif "35mm" in low:
+    if "35mm" in raw_low:
         tags.append("35mm")
-    elif "70mm" in low:
+    if "70mm" in raw_low:
         tags.append("70mm")
-    return " · ".join(tags)
+    return sold_out, sold_out_known, " · ".join(tags)
 
 
 def _fetch_programme_meta(session: requests.Session, url: str) -> tuple[str, list[str], str, Optional[int]]:
@@ -220,9 +268,17 @@ def parse_castle_calendar_html(html: str, target_dates: list[date]) -> list[Film
                 if not hhmm:
                     continue
                 book_url = urljoin(BASE_URL, btn.get("href") or href)
-                fmt = _extract_showtime_format(btn, btn_text)
+                sold_out, sold_out_known, fmt = _extract_showtime_status_and_format(btn)
                 if not any(st.time == hhmm for st in entry.showtimes):
-                    entry.showtimes.append(Showtime(time=hhmm, url=book_url, format=fmt))
+                    entry.showtimes.append(
+                        Showtime(
+                            time=hhmm,
+                            url=book_url,
+                            format=fmt,
+                            sold_out=sold_out,
+                            sold_out_known=sold_out_known,
+                        )
+                    )
 
     entries = list(grouped.values())
     for e in entries:

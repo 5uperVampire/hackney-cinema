@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
@@ -53,26 +54,70 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.SubcomposeAsyncImage
 import com.hackneycinema.app.data.CinemaDay
 import com.hackneycinema.app.data.CinemaRepository
+import com.hackneycinema.app.data.DaySchedule
 import com.hackneycinema.app.data.FilmItem
 import com.hackneycinema.app.data.ListingsFeed
 import com.hackneycinema.app.data.ShowtimeItem
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+
+private val LONDON_ZONE: ZoneId = ZoneId.of("Europe/London")
+private const val DEFAULT_RUNTIME_MINS = 120L
+
+private val SoldOutBg = Color(0xFF3E1C22)
+private val SoldOutBorder = Color(0xFFD96B6B)
+private val SoldOutText = Color(0xFFFF9B9B)
+private val StartedBg = Color(0xFF3D2E14)
+private val StartedAccent = Color(0xFFF2B84B)
+
+private enum class ScreeningState {
+    UPCOMING,
+    STARTED,
+    FINISHED
+}
+
+private fun getScreeningState(
+    dateIso: String,
+    timeHHmm: String,
+    runtimeMins: Int?,
+    nowLondon: ZonedDateTime
+): ScreeningState {
+    return try {
+        val screeningDate = LocalDate.parse(dateIso)
+        val screeningTime = LocalTime.parse(timeHHmm)
+        val start = ZonedDateTime.of(screeningDate, screeningTime, LONDON_ZONE)
+        val duration = (runtimeMins?.toLong() ?: DEFAULT_RUNTIME_MINS).coerceIn(30L, 420L)
+        val end = start.plusMinutes(duration)
+        when {
+            nowLondon.isBefore(start) -> ScreeningState.UPCOMING
+            nowLondon.isBefore(end) -> ScreeningState.STARTED
+            else -> ScreeningState.FINISHED
+        }
+    } catch (_: Exception) {
+        ScreeningState.UPCOMING
+    }
+}
 
 @Composable
 fun HackneyCinemaScreen(repository: CinemaRepository) {
@@ -85,6 +130,21 @@ fun HackneyCinemaScreen(repository: CinemaRepository) {
     var isLoading by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var showSettings by remember { mutableStateOf(false) }
+    var nowLondon by remember { mutableStateOf(ZonedDateTime.now(LONDON_ZONE)) }
+
+    // Keep Started / Finished badges live while the app stays open
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(30_000L)
+            nowLondon = ZonedDateTime.now(LONDON_ZONE)
+        }
+    }
+
+    fun pickDefaultDayIndex(days: List<DaySchedule>): Int {
+        val todayIso = ZonedDateTime.now(LONDON_ZONE).toLocalDate().toString()
+        val match = days.indexOfFirst { it.date == todayIso }
+        return if (match >= 0) match else 0
+    }
 
     fun refresh(force: Boolean) {
         scope.launch {
@@ -92,8 +152,12 @@ fun HackneyCinemaScreen(repository: CinemaRepository) {
             errorMessage = null
             repository.fetchFresh(forceRefresh = force)
                 .onSuccess { fresh ->
+                    val hadFeed = feed != null
                     feed = fresh
-                    if (selectedDayIndex >= fresh.days.size) selectedDayIndex = 0
+                    nowLondon = ZonedDateTime.now(LONDON_ZONE)
+                    if (!hadFeed || selectedDayIndex >= fresh.days.size) {
+                        selectedDayIndex = pickDefaultDayIndex(fresh.days)
+                    }
                 }
                 .onFailure { err ->
                     errorMessage = err.message ?: "Could not reach data feed."
@@ -106,16 +170,18 @@ fun HackneyCinemaScreen(repository: CinemaRepository) {
         val cached = repository.loadCached()
         if (cached != null) {
             feed = cached
+            selectedDayIndex = pickDefaultDayIndex(cached.days)
             isLoading = false
         }
         refresh(force = false)
     }
 
     LaunchedEffect(selectedDayIndex) {
+        nowLondon = ZonedDateTime.now(LONDON_ZONE)
         listState.scrollToItem(0)
     }
 
-    val (updatedText, isStale) = remember(feed?.generatedAt) {
+    val (updatedText, isStale) = remember(feed?.generatedAt, nowLondon.minute) {
         formatUpdatedLabel(feed?.generatedAt)
     }
 
@@ -176,7 +242,6 @@ fun HackneyCinemaScreen(repository: CinemaRepository) {
             }
         }
 
-        // Inline error banner if refresh failed (cached listings stay visible)
         if (errorMessage != null) {
             Row(
                 modifier = Modifier
@@ -203,7 +268,6 @@ fun HackneyCinemaScreen(repository: CinemaRepository) {
                 onRefresh = { refresh(force = true) }
             )
         } else {
-            // 8-day horizontal selector strip
             DaySelectorRow(
                 days = currentFeed.days,
                 selectedIndex = selectedDayIndex,
@@ -212,15 +276,39 @@ fun HackneyCinemaScreen(repository: CinemaRepository) {
 
             val activeDay = currentFeed.days.getOrNull(selectedDayIndex) ?: currentFeed.days.first()
 
+            val dayHasStartedOrFinished = remember(activeDay, nowLondon.minute, nowLondon.hour, nowLondon.dayOfMonth) {
+                activeDay.cinemas.any { c ->
+                    c.films.any { f ->
+                        f.showtimes.any { s ->
+                            getScreeningState(activeDay.date, s.time, f.runtimeMins, nowLondon) != ScreeningState.UPCOMING
+                        }
+                    }
+                }
+            }
+
+            if (dayHasStartedOrFinished) {
+                StatusLegendRow(nowLondon = nowLondon)
+            }
+
             // Vertical scroll through the 4 cinemas alphabetically (ignoring 'The')
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(bottom = 28.dp)
+                contentPadding = PaddingValues(bottom = 24.dp)
             ) {
                 items(activeDay.cinemas, key = { "${activeDay.date}_${it.id}" }) { cinema ->
                     CinemaSection(
+                        dayDateIso = activeDay.date,
                         cinema = cinema,
+                        nowLondon = nowLondon,
+                        onOpenUrl = { url -> openExternalUrl(context, url) }
+                    )
+                }
+
+                item(key = "attribution_footer") {
+                    AttributionFooter(
+                        attribution = currentFeed.attribution,
+                        attributionUrl = currentFeed.attributionUrl,
                         onOpenUrl = { url -> openExternalUrl(context, url) }
                     )
                 }
@@ -243,8 +331,50 @@ fun HackneyCinemaScreen(repository: CinemaRepository) {
 }
 
 @Composable
+private fun StatusLegendRow(nowLondon: ZonedDateTime) {
+    val timeStr = remember(nowLondon.minute, nowLondon.hour) {
+        DateTimeFormatter.ofPattern("HH:mm").format(nowLondon)
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF18191E))
+            .padding(horizontal = 16.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text(
+            text = "Now $timeStr",
+            color = AppChromeText,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .clip(CircleShape)
+                    .background(StartedAccent)
+            )
+            Text("Started", color = StartedAccent, fontSize = 11.sp)
+        }
+        Text(
+            text = "Finished",
+            color = AppChromeMuted.copy(alpha = 0.7f),
+            fontSize = 11.sp,
+            textDecoration = TextDecoration.LineThrough
+        )
+        Text(
+            text = "Sold out",
+            color = SoldOutText,
+            fontSize = 11.sp
+        )
+    }
+}
+
+@Composable
 private fun DaySelectorRow(
-    days: List<com.hackneycinema.app.data.DaySchedule>,
+    days: List<DaySchedule>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit
 ) {
@@ -287,10 +417,30 @@ private fun DaySelectorRow(
 
 @Composable
 private fun CinemaSection(
+    dayDateIso: String,
     cinema: CinemaDay,
+    nowLondon: ZonedDateTime,
     onOpenUrl: (String) -> Unit
 ) {
     val palette = CinemaPalettes.forCinema(cinema.id)
+
+    val countBadgeText = remember(cinema.films, dayDateIso, nowLondon.minute, nowLondon.hour, nowLondon.dayOfMonth) {
+        val total = cinema.films.size
+        if (total == 0) {
+            "0 films"
+        } else {
+            val stillShowingOrUpcoming = cinema.films.count { f ->
+                f.showtimes.any { s ->
+                    getScreeningState(dayDateIso, s.time, f.runtimeMins, nowLondon) != ScreeningState.FINISHED
+                }
+            }
+            when {
+                stillShowingOrUpcoming == total -> if (total == 1) "1 film" else "$total films"
+                stillShowingOrUpcoming == 0 -> "All finished"
+                else -> "$stillShowingOrUpcoming left"
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -298,7 +448,6 @@ private fun CinemaSection(
             .background(palette.background)
             .padding(horizontal = 16.dp, vertical = 20.dp)
     ) {
-        // Cinema header band
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -336,7 +485,7 @@ private fun CinemaSection(
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
                 Text(
-                    text = if (cinema.films.size == 1) "1 film" else "${cinema.films.size} films",
+                    text = countBadgeText,
                     color = palette.accent,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold
@@ -370,8 +519,10 @@ private fun CinemaSection(
         } else {
             cinema.films.forEachIndexed { idx, film ->
                 FilmRow(
+                    dayDateIso = dayDateIso,
                     film = film,
                     palette = palette,
+                    nowLondon = nowLondon,
                     onOpenUrl = onOpenUrl
                 )
                 if (idx < cinema.films.lastIndex) {
@@ -389,17 +540,24 @@ private fun CinemaSection(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FilmRow(
+    dayDateIso: String,
     film: FilmItem,
     palette: CinemaPalette,
+    nowLondon: ZonedDateTime,
     onOpenUrl: (String) -> Unit
 ) {
+    val states = remember(dayDateIso, film.showtimes, film.runtimeMins, nowLondon.minute, nowLondon.hour, nowLondon.dayOfMonth) {
+        film.showtimes.map { getScreeningState(dayDateIso, it.time, film.runtimeMins, nowLondon) }
+    }
+    val allFinished = states.isNotEmpty() && states.all { it == ScreeningState.FINISHED }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .alpha(if (allFinished) 0.58f else 1f)
             .clickable(enabled = film.url.isNotBlank()) { onOpenUrl(film.url) },
         verticalAlignment = Alignment.Top
     ) {
-        // 2:3 poster artwork (cached via Coil)
         PosterThumb(
             title = film.title,
             posterUrl = film.posterUrl,
@@ -420,6 +578,7 @@ private fun FilmRow(
             val metaParts = buildList {
                 if (film.certificate.isNotBlank()) add(film.certificate)
                 film.runtimeMins?.let { add("${it}m") }
+                if (allFinished) add("All finished")
             }
             if (metaParts.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(2.dp))
@@ -436,9 +595,10 @@ private fun FilmRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                film.showtimes.forEach { st ->
+                film.showtimes.forEachIndexed { idx, st ->
                     ShowtimePill(
                         showtime = st,
+                        state = states[idx],
                         palette = palette,
                         onClick = {
                             val target = st.url.ifBlank { film.url }
@@ -527,26 +687,79 @@ private fun PosterFallback(
 @Composable
 private fun ShowtimePill(
     showtime: ShowtimeItem,
+    state: ScreeningState,
     palette: CinemaPalette,
     onClick: () -> Unit
 ) {
+    val isSoldOut = showtime.soldOut
+    val bgColor = when {
+        state == ScreeningState.FINISHED -> palette.surface.copy(alpha = 0.55f)
+        state == ScreeningState.STARTED -> StartedBg
+        isSoldOut -> SoldOutBg
+        else -> palette.pillBackground
+    }
+    val borderColor = when {
+        state == ScreeningState.FINISHED -> palette.divider
+        state == ScreeningState.STARTED -> StartedAccent.copy(alpha = 0.8f)
+        isSoldOut -> SoldOutBorder.copy(alpha = 0.65f)
+        else -> palette.accent.copy(alpha = 0.55f)
+    }
+    val timeColor = when {
+        state == ScreeningState.FINISHED -> palette.secondaryText.copy(alpha = 0.72f)
+        isSoldOut -> SoldOutText
+        else -> palette.primaryText
+    }
+    val timeDecoration = if (state == ScreeningState.FINISHED) TextDecoration.LineThrough else TextDecoration.None
+
+    val badgeText = when {
+        state == ScreeningState.FINISHED -> "Finished"
+        state == ScreeningState.STARTED && isSoldOut -> "Started · Sold out"
+        state == ScreeningState.STARTED -> "Started"
+        isSoldOut -> "Sold out"
+        else -> ""
+    }
+    val badgeColor = when {
+        state == ScreeningState.FINISHED -> palette.secondaryText.copy(alpha = 0.72f)
+        state == ScreeningState.STARTED -> StartedAccent
+        isSoldOut -> SoldOutText
+        else -> palette.accent
+    }
+
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(palette.pillBackground)
-            .border(1.dp, palette.accent.copy(alpha = 0.55f), RoundedCornerShape(8.dp))
+            .background(bgColor)
+            .border(1.dp, borderColor, RoundedCornerShape(8.dp))
             .clickable { onClick() }
-            .padding(horizontal = 11.dp, vertical = 6.dp),
+            .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
+        if (state == ScreeningState.STARTED) {
+            Box(
+                modifier = Modifier
+                    .size(6.dp)
+                    .clip(CircleShape)
+                    .background(StartedAccent)
+            )
+        }
         Text(
             text = showtime.time,
-            color = palette.primaryText,
+            color = timeColor,
             fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            textDecoration = timeDecoration
         )
-        if (showtime.format.isNotBlank()) {
+        if (badgeText.isNotBlank()) {
+            Text(
+                text = badgeText,
+                color = badgeColor,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1
+            )
+        }
+        if (state != ScreeningState.FINISHED && showtime.format.isNotBlank()) {
             Text(
                 text = showtime.format,
                 color = palette.accent,
@@ -555,6 +768,38 @@ private fun ShowtimePill(
                 maxLines = 1
             )
         }
+    }
+}
+
+@Composable
+private fun AttributionFooter(
+    attribution: String,
+    attributionUrl: String,
+    onOpenUrl: (String) -> Unit
+) {
+    val label = attribution.ifBlank { "Screening data from Clusterflick (CC BY 4.0)" }
+    val target = attributionUrl.ifBlank { "https://clusterflick.com" }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(AppChromeBg)
+            .clickable { onOpenUrl(target) }
+            .padding(horizontal = 16.dp, vertical = 18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = label,
+            color = AppChromeMuted,
+            fontSize = 11.sp,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = "Poster artwork from cinema websites",
+            color = AppChromeMuted.copy(alpha = 0.65f),
+            fontSize = 10.sp,
+            textAlign = TextAlign.Center
+        )
     }
 }
 
@@ -680,7 +925,7 @@ private fun formatUpdatedLabel(isoString: String?): Pair<String, Boolean> {
     if (isoString.isNullOrBlank()) return "Not scraped yet" to false
     return try {
         val instant = Instant.parse(isoString)
-        val local = instant.atZone(ZoneId.of("Europe/London"))
+        val local = instant.atZone(LONDON_ZONE)
         val fmt = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm")
         val ageHours = Duration.between(instant, Instant.now()).toHours()
         val stale = ageHours >= 26

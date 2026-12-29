@@ -3,6 +3,8 @@ package com.hackneycinema.app.data
 data class ListingsFeed(
     val generatedAt: String?,
     val status: String,
+    val attribution: String = "",
+    val attributionUrl: String = "",
     val days: List<DaySchedule>,
     val sourceUrl: String
 )
@@ -19,6 +21,7 @@ data class CinemaDay(
     val name: String,
     val subtitle: String,
     val website: String,
+    val source: String = "",
     val status: String,
     val error: String?,
     val films: List<FilmItem>
@@ -37,5 +40,6 @@ data class FilmItem(
 data class ShowtimeItem(
     val time: String,
     val format: String,
-    val url: String
+    val url: String,
+    val soldOut: Boolean = false
 )

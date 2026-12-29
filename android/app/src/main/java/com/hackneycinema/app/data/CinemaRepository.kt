@@ -75,6 +75,8 @@ class CinemaRepository(private val context: Context) {
         val root = JSONObject(rawJson)
         val generatedAt = root.optString("generated_at", "").ifBlank { null }
         val status = root.optString("status", "ok")
+        val attribution = root.optString("attribution", "")
+        val attributionUrl = root.optString("attribution_url", "")
         val daysArr = root.optJSONArray("days") ?: JSONArray()
 
         val days = buildList {
@@ -94,11 +96,21 @@ class CinemaRepository(private val context: Context) {
                                         val sObj = stArr.getJSONObject(m)
                                         val t = sObj.optString("time", "")
                                         if (t.isNotBlank()) {
+                                            val rawFmt = sObj.optString("format", "")
+                                            val soldOutFlag = sObj.optBoolean("sold_out", false) ||
+                                                rawFmt.contains("sold out", ignoreCase = true)
+                                            // Strip duplicate "Sold out" token from format so badge renders cleanly once
+                                            val cleanedFmt = rawFmt
+                                                .split("·")
+                                                .map { it.trim() }
+                                                .filter { it.isNotEmpty() && !it.equals("sold out", ignoreCase = true) }
+                                                .joinToString(" · ")
                                             add(
                                                 ShowtimeItem(
                                                     time = t,
-                                                    format = sObj.optString("format", ""),
-                                                    url = sObj.optString("url", "")
+                                                    format = cleanedFmt,
+                                                    url = sObj.optString("url", ""),
+                                                    soldOut = soldOutFlag
                                                 )
                                             )
                                         }
@@ -133,6 +145,7 @@ class CinemaRepository(private val context: Context) {
                                 name = cObj.optString("name", ""),
                                 subtitle = cObj.optString("subtitle", ""),
                                 website = cObj.optString("website", ""),
+                                source = cObj.optString("source", ""),
                                 status = cObj.optString("status", "ok"),
                                 error = if (cObj.isNull("error")) null else cObj.optString("error", "").ifBlank { null },
                                 films = films
@@ -155,6 +168,8 @@ class CinemaRepository(private val context: Context) {
         return ListingsFeed(
             generatedAt = generatedAt,
             status = status,
+            attribution = attribution,
+            attributionUrl = attributionUrl,
             days = days,
             sourceUrl = feedUrl
         )

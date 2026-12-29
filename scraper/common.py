@@ -156,10 +156,44 @@ def sorted_cinemas_config() -> list[dict]:
     return sorted(CINEMAS_CONFIG, key=lambda c: sort_key(c["name"]))
 
 
+def parse_iso_datetime_london(raw: object) -> Optional[datetime]:
+    """
+    Parse an ISO datetime string (with or without Z / offset) into Europe/London.
+    Also handles ASP.NET '/Date(ms)/'. Returns None if not a datetime with time.
+    """
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if not s:
+        return None
+
+    ms_m = re.search(r"/Date\((-?\d+)(?:[+-]\d{4})?\)/", s)
+    if ms_m:
+        try:
+            return datetime.fromtimestamp(int(ms_m.group(1)) / 1000.0, tz=LONDON_TZ)
+        except (ValueError, OSError):
+            return None
+
+    if "T" not in s and not re.search(r"\d{4}-\d{2}-\d{2}\s+\d{1,2}:\d{2}", s):
+        return None
+
+    iso_candidate = s.replace(" ", "T", 1) if "T" not in s else s
+    if iso_candidate.endswith(("Z", "z")):
+        iso_candidate = iso_candidate[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(iso_candidate)
+        if dt.tzinfo is not None:
+            return dt.astimezone(LONDON_TZ)
+        return dt.replace(tzinfo=LONDON_TZ)
+    except ValueError:
+        return None
+
+
 def parse_flexible_date(raw: str, target_dates: list[date]) -> Optional[date]:
     """
-    Parse dates from ISO ('2026-12-29', '2026-12-29T14:30:00'), ASP.NET '/Date(ms)/',
+    Parse dates from ISO ('2026-12-29', '2026-12-29T14:30:00Z'), ASP.NET '/Date(ms)/',
     UK numeric ('29/12/2026'), compact ('20261229'), or human ('Tue, 29 Dec', 'Fri 01 Jan').
+    Converts timezone-aware datetimes to Europe/London first.
     Returns a date only if it falls inside target_dates.
     """
     if raw is None:
@@ -170,14 +204,9 @@ def parse_flexible_date(raw: str, target_dates: list[date]) -> Optional[date]:
     target_set = set(target_dates)
     lookup_md = {(d.month, d.day): d for d in target_dates}
 
-    # ASP.NET JSON date: /Date(1798554600000)/
-    ms_m = re.search(r"/Date\((-?\d+)(?:[+-]\d{4})?\)/", s)
-    if ms_m:
-        try:
-            dt = datetime.fromtimestamp(int(ms_m.group(1)) / 1000.0, tz=LONDON_TZ)
-            return dt.date() if dt.date() in target_set else None
-        except (ValueError, OSError):
-            return None
+    dt = parse_iso_datetime_london(s)
+    if dt is not None:
+        return dt.date() if dt.date() in target_set else None
 
     low = s.lower()
     if "today" in low and target_dates:
@@ -185,7 +214,6 @@ def parse_flexible_date(raw: str, target_dates: list[date]) -> Optional[date]:
     if "tomorrow" in low and len(target_dates) > 1:
         return target_dates[1]
 
-    # ISO YYYY-MM-DD
     iso_m = re.search(r"(\d{4})-(\d{2})-(\d{2})", s)
     if iso_m:
         try:
@@ -194,7 +222,6 @@ def parse_flexible_date(raw: str, target_dates: list[date]) -> Optional[date]:
         except ValueError:
             pass
 
-    # UK DD/MM/YYYY or DD-MM-YYYY
     uk_m = re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})\b", s)
     if uk_m:
         day_num, mon, yr = int(uk_m.group(1)), int(uk_m.group(2)), int(uk_m.group(3))
@@ -206,7 +233,6 @@ def parse_flexible_date(raw: str, target_dates: list[date]) -> Optional[date]:
         except ValueError:
             pass
 
-    # Compact YYYYMMDD
     comp_m = re.fullmatch(r"(\d{4})(\d{2})(\d{2})", s)
     if comp_m:
         try:
@@ -215,7 +241,6 @@ def parse_flexible_date(raw: str, target_dates: list[date]) -> Optional[date]:
         except ValueError:
             pass
 
-    # Human '29 Dec', 'Tue, 29 Dec', '29th December 2026'
     dm = re.search(
         r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\b(?:\s+(\d{4}))?",
         s,
@@ -232,7 +257,6 @@ def parse_flexible_date(raw: str, target_dates: list[date]) -> Optional[date]:
                 return None
         return lookup_md.get((mon, day_num))
 
-    # US/human 'Dec 29'
     md = re.search(
         r"\b(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:\s*,?\s*(\d{4}))?",
         s,
@@ -253,26 +277,16 @@ def parse_flexible_date(raw: str, target_dates: list[date]) -> Optional[date]:
 
 
 def normalize_time_hhmm(raw: str, allow_compact: bool = False) -> Optional[str]:
-    """Parse '7:30pm', '19.30', '19:30:00', '2026-12-29T19:30:00', or '/Date(ms)/' into 'HH:MM'."""
+    """Parse '7:30pm', '19.30', '19:30:00', '2026-12-29T19:30:00Z', or '/Date(ms)/' into 'HH:MM' in Europe/London."""
     if raw is None:
         return None
     s = str(raw).strip()
     if not s:
         return None
 
-    ms_m = re.search(r"/Date\((-?\d+)(?:[+-]\d{4})?\)/", s)
-    if ms_m:
-        try:
-            dt = datetime.fromtimestamp(int(ms_m.group(1)) / 1000.0, tz=LONDON_TZ)
-            return dt.strftime("%H:%M")
-        except (ValueError, OSError):
-            return None
-
-    iso_dt = re.search(r"T(\d{2}):(\d{2})(?::\d{2})?", s)
-    if iso_dt:
-        h, m = int(iso_dt.group(1)), int(iso_dt.group(2))
-        if 0 <= h <= 23 and 0 <= m <= 59:
-            return f"{h:02d}:{m:02d}"
+    dt = parse_iso_datetime_london(s)
+    if dt is not None:
+        return dt.strftime("%H:%M")
 
     sl = s.lower()
     m = re.search(r"\b(\d{1,2})[:.](\d{2})(?::\d{2})?\s*(am|pm)?\b", sl)
@@ -319,14 +333,16 @@ def extract_cert_and_runtime(text: str) -> tuple[str, Optional[int]]:
 
 @dataclass
 class Showtime:
-    time: str  # HH:MM
+    time: str  # HH:MM (Europe/London)
     url: str = ""
     format: str = ""
+    sold_out: bool = False
+    sold_out_known: bool = False  # True when source explicitly reports availability
 
 
 @dataclass
 class FilmEntry:
-    date: str  # YYYY-MM-DD
+    date: str  # YYYY-MM-DD (Europe/London)
     title: str
     url: str = ""
     poster_url: Optional[str] = None
