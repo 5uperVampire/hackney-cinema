@@ -1,0 +1,356 @@
+name: Diagnose Scrapers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'scraper/requirements.txt'
+
+      - name: Install Python dependencies
+        run: pip install -r scraper/requirements.txt
+
+      - name: Install Playwright Chromium
+        run: playwright install --with-deps chromium
+
+      - name: Run diagnostic
+        run: |
+          python -u - <<'EOF'
+          import json
+          import re
+          import requests
+          from bs4 import BeautifulSoup
+
+          UA = (
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+              "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          )
+          HEADERS = {"User-Agent": UA, "Accept-Language": "en-GB,en;q=0.9"}
+
+          BOT_HINTS = (
+              "just a moment",
+              "attention required",
+              "access denied",
+              "verify you are human",
+              "cloudflare",
+              "cf-turnstile",
+              "incapsula",
+              "akamai",
+              "request unsuccessful",
+              "captcha",
+              "robot check",
+              "bot protection",
+          )
+
+          NOISE_URL_PARTS = (
+              "google-analytics", "googletagmanager", "doubleclick", "facebook", "fbevents",
+              "tiktok", "snapchat", "twitter", "bing.com", "clarity.ms", "hotjar", "sentry",
+              "newrelic", "datadog", "onetrust", "cookielaw", "cookiebot", "trustarc",
+              "qualtrics", "braze", "segment", "amplitude", "mixpanel", "optimizely",
+              "stripe.com", "braintree", "adyen", "paypal", "fonts.googleapis", "gstatic",
+              "youtube.com", "vimeo.com", "intercom", "zendesk", "hubspot", "linkedin",
+              "adservice", "googlesyndication", "branch.io", "appsflyer", "mparticle",
+          )
+
+          TIME_RE = re.compile(r"\b(?:[01]?\d|2[0-3])[:.][0-5]\d\s*(?:am|pm)?\b", re.IGNORECASE)
+          DATE_RE = re.compile(
+              r"(2026-12-(?:29|30|31)|2027-01-0[1-5]"
+              r"|\b(?:29|30|31)(?:st|nd|rd|th)?\s*(?:dec|/|december)"
+              r"|\b0?[1-5](?:st|nd|rd|th)?\s*(?:jan|/|january)"
+              r"|\b(?:dec|december)\s+(?:29|30|31)\b|\b(?:jan|january)\s+0?[1-5]\b)",
+              re.IGNORECASE,
+          )
+
+
+          def short(s, limit=300):
+              s = re.sub(r"\s+", " ", str(s or "")).strip()
+              return s if len(s) <= limit else s[:limit] + "...[cut]"
+
+
+          def redact_secrets(text):
+              text = re.sub(
+                  r'("(?:[^"]*(?:token|secret|apikey|api_key|auth|cookie|session)[^"]*)"\s*:\s*")([^"]{20,})(")',
+                  lambda m: f"{m.group(1)}<redacted len={len(m.group(2))}>{m.group(3)}",
+                  text,
+                  flags=re.IGNORECASE,
+              )
+              text = re.sub(
+                  r'([?&](?:token|key|apikey|auth|sig|signature)=)([^&\s]{16,})',
+                  lambda m: f"{m.group(1)}<redacted len={len(m.group(2))}>",
+                  text,
+                  flags=re.IGNORECASE,
+              )
+              return text
+
+
+          def bot_flags(text):
+              low = (text or "").lower()
+              return [h for h in BOT_HINTS if h in low]
+
+
+          def is_interesting_url(url):
+              u = url.lower()
+              if any(p in u for p in NOISE_URL_PARTS):
+                  return False
+              path = u.split("?", 1)[0]
+              if path.endswith((".js", ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".woff", ".woff2", ".ico", ".gif", ".map")):
+                  return False
+              return True
+
+
+          def summarize_html(label, html, final_url, status):
+              soup = BeautifulSoup(html, "lxml")
+              title = soup.title.get_text(" ", strip=True) if soup.title else "(no title)"
+              print(f"[{label}] status={status} url={final_url} len={len(html)} title={short(title, 120)}")
+              flags = bot_flags(html[:80000])
+              if flags:
+                  print(f"[{label}] BOT_HINTS={flags}")
+              body_text = soup.get_text(" ", strip=True)
+              print(f"[{label}] body_sample={short(body_text, 400)}")
+
+              interesting_hrefs = []
+              seen = set()
+              for a in soup.find_all("a", href=True):
+                  h = a["href"].strip()
+                  low = h.lower()
+                  if any(k in low for k in ("programme", "film", "movie", "event", "whatson", "whats-on", "book", "perf", "rio.dll", "session", "showing", "ticket", "web.picturehouses")):
+                      key = re.sub(r"\d+", "N", h)[:100]
+                      if key not in seen:
+                          seen.add(key)
+                          interesting_hrefs.append((h[:120], short(a.get_text(" ", strip=True), 50)))
+                      if len(interesting_hrefs) >= 12:
+                          break
+              print(f"[{label}] sample_links({len(interesting_hrefs)}):")
+              for h, t in interesting_hrefs:
+                  print(f"  - {redact_secrets(h)} | text={t!r}")
+
+              imgs = []
+              for img in soup.find_all("img"):
+                  src = img.get("src") or img.get("data-src") or img.get("data-lazy-src") or ""
+                  srcset = img.get("srcset") or ""
+                  val = src or (srcset.split(",")[0].strip().split(" ")[0] if srcset else "")
+                  if not val or val.startswith("data:") or "logo" in val.lower() or val.lower().endswith(".svg"):
+                      continue
+                  if val not in imgs:
+                      imgs.append(val[:140])
+                  if len(imgs) >= 5:
+                      break
+              print(f"[{label}] sample_imgs={imgs}")
+
+              script_hits = 0
+              for sc in soup.find_all("script"):
+                  st = sc.string or sc.get_text() or ""
+                  if len(st) < 80:
+                      continue
+                  low = st.lower()
+                  if any(k in low for k in ("events", "showtime", "performance", "cinemaid", "gastoken", "__next_data__", "2026-12", "whatson", "programme", "films", "var ")):
+                      if any(n in low for n in ("gtm", "gtag", "onetrust", "fbevents", "google-analytics")):
+                          continue
+                      sid = sc.get("id") or sc.get("type") or "inline"
+                      print(f"[{label}] script({sid}, len={len(st)}): {redact_secrets(short(st, 350))}")
+                      script_hits += 1
+                      if script_hits >= 5:
+                          break
+
+              date_hits = 0
+              for node in soup.find_all(["h1", "h2", "h3", "h4", "div", "li", "article", "section", "tr", "td", "p", "span", "a", "button", "time"]):
+                  own = " ".join(s.strip() for s in node.find_all(string=True, recursive=False)).strip()
+                  if not own or len(own) > 120:
+                      continue
+                  if DATE_RE.search(own):
+                      parent = node.parent
+                      cls = node.get("class")
+                      pcls = parent.get("class") if parent else None
+                      print(f"[{label}] date_hit <{node.name} class={cls}> text={short(own, 80)!r} parent=<{parent.name if parent else None} class={pcls}>")
+                      if parent:
+                          print(f"    parent_html={short(str(parent), 350)}")
+                      date_hits += 1
+                      if date_hits >= 2:
+                          break
+
+              time_node_hits = 0
+              for node in soup.find_all(["a", "button", "span", "div", "li", "td", "time"]):
+                  own = " ".join(s.strip() for s in node.find_all(string=True, recursive=False)).strip()
+                  if not own or len(own) > 30:
+                      continue
+                  if TIME_RE.search(own):
+                      parent = node.parent
+                      print(f"[{label}] time_hit <{node.name} class={node.get('class')}> text={own!r} href={node.get('href', '')[:80]!r} parent=<{parent.name if parent else None} class={parent.get('class') if parent else None}>")
+                      if parent and parent.parent:
+                          print(f"    gp_html={short(str(parent.parent), 350)}")
+                      time_node_hits += 1
+                      if time_node_hits >= 2:
+                          break
+
+              time_hits = TIME_RE.findall(body_text)
+              print(f"[{label}] time_token_count={len(time_hits)} sample_times={time_hits[:12]}")
+
+              interesting_cls = []
+              seen_c = set()
+              for el in soup.find_all(True):
+                  for c in (el.get("class") or []):
+                      cl = c.lower()
+                      if any(k in cl for k in ("film", "movie", "show", "event", "prog", "perf", "day", "cal", "date", "time", "session", "card", "what")):
+                          if c not in seen_c:
+                              seen_c.add(c)
+                              interesting_cls.append(c)
+                          if len(interesting_cls) >= 20:
+                              break
+                  if len(interesting_cls) >= 20:
+                      break
+              print(f"[{label}] interesting_classes={interesting_cls}")
+
+
+          def run_playwright_probe(label, url, accept_cookies=False, wait_ms=5000, scroll=False):
+              from playwright.sync_api import sync_playwright
+              print(f"[{label}-pw] launching for {url}")
+              captured = []
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  context = browser.new_context(
+                      user_agent=UA,
+                      locale="en-GB",
+                      timezone_id="Europe/London",
+                      viewport={"width": 1366, "height": 900},
+                  )
+                  page = context.new_page()
+
+                  def on_response(resp):
+                      try:
+                          rurl = resp.url
+                          if not is_interesting_url(rurl):
+                              return
+                          ct = (resp.headers.get("content-type") or "").lower()
+                          rtype = resp.request.resource_type
+                          if "json" in ct or rtype in ("xhr", "fetch") or any(k in rurl.lower() for k in ("/api/", "microservice", "showings", "scheduled", "ocapi", "vista", "sessions", "movies", "films", "whatson")):
+                              entry = {
+                                  "status": resp.status,
+                                  "method": resp.request.method,
+                                  "type": rtype,
+                                  "ct": ct[:50],
+                                  "url": redact_secrets(rurl[:180]),
+                                  "sample": "",
+                              }
+                              if "json" in ct:
+                                  try:
+                                      data = resp.json()
+                                      if isinstance(data, dict):
+                                          keys = list(data.keys())[:15]
+                                          entry["sample"] = f"dict keys={keys} preview={redact_secrets(short(json.dumps(data), 550))}"
+                                      elif isinstance(data, list):
+                                          entry["sample"] = f"list len={len(data)} preview={redact_secrets(short(json.dumps(data[:2]), 550))}"
+                                      else:
+                                          entry["sample"] = short(repr(data), 200)
+                                  except Exception as exc:
+                                      entry["sample"] = f"json_err={exc}"
+                              elif resp.status in (401, 403, 429, 503):
+                                  try:
+                                      entry["sample"] = short(resp.text(), 200)
+                                  except Exception:
+                                      pass
+                              captured.append(entry)
+                      except Exception:
+                          pass
+
+                  page.on("response", on_response)
+                  try:
+                      page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                  except Exception as exc:
+                      print(f"[{label}-pw] goto_err={exc}")
+                  page.wait_for_timeout(wait_ms)
+
+                  if accept_cookies:
+                      for name in ("Accept All", "Accept all", "Accept Cookies", "Allow all", "I Accept", "Accept"):
+                          try:
+                              btn = page.get_by_role("button", name=name)
+                              if btn.count() > 0:
+                                  btn.first.click(timeout=2000)
+                                  page.wait_for_timeout(2000)
+                                  break
+                          except Exception:
+                              pass
+
+                  if scroll:
+                      try:
+                          page.mouse.wheel(0, 1200)
+                          page.wait_for_timeout(2000)
+                      except Exception:
+                          pass
+
+                  try:
+                      page.wait_for_load_state("networkidle", timeout=10000)
+                  except Exception:
+                      pass
+
+                  html = page.content()
+                  final_url = page.url
+                  iframes = [f.url[:120] for f in page.frames if f != page.main_frame][:5]
+                  browser.close()
+
+              print(f"[{label}-pw] captured_requests={len(captured)} iframes={iframes}")
+              for c in captured[:25]:
+                  print(f"  [{c['status']}] {c['method']} ({c['type']}/{c['ct']}) {c['url']}")
+                  if c["sample"]:
+                      print(f"      -> {c['sample']}")
+              summarize_html(f"{label}-pw", html, final_url, "rendered")
+
+
+          print("=== DIAG: CASTLE ===")
+          try:
+              r = requests.get("https://thecastlecinema.com/calendar/", headers=HEADERS, timeout=25)
+              summarize_html("castle", r.text, r.url, r.status_code)
+              if "/programme/" not in r.text.lower() or len(TIME_RE.findall(r.text)) < 5:
+                  run_playwright_probe("castle", "https://thecastlecinema.com/calendar/", wait_ms=4000)
+          except Exception as e:
+              print(f"[castle] ERROR: {e}")
+
+          print("\n=== DIAG: RIO ===")
+          try:
+              r = requests.get("https://riocinema.org.uk/Rio.dll/WhatsOn", headers=HEADERS, timeout=25)
+              summarize_html("rio", r.text, r.url, r.status_code)
+              if len(TIME_RE.findall(r.text)) < 5 or "events" in r.text.lower():
+                  run_playwright_probe("rio", "https://riocinema.org.uk/Rio.dll/WhatsOn", wait_ms=4000)
+          except Exception as e:
+              print(f"[rio] ERROR: {e}")
+
+          print("\n=== DIAG: PICTUREHOUSE ===")
+          try:
+              from curl_cffi import requests as cffi_req
+              s = cffi_req.Session(impersonate="chrome")
+              r = s.get("https://www.picturehouses.com/cinema/hackney-picturehouse", timeout=25)
+              summarize_html("ph-cffi", r.text, r.url, r.status_code)
+              for kw in ("cinemaid", "cinema_id", "gastoken", "web.picturehouses", "ocapi", "scheduled-movies"):
+                  m = re.search(kw, r.text, re.IGNORECASE)
+                  if m:
+                      snippet = r.text[max(0, m.start() - 60):m.end() + 120]
+                      print(f"[ph-cffi] match({kw}): {redact_secrets(short(snippet, 220))}")
+          except Exception as e:
+              print(f"[ph-cffi] ERROR: {e}")
+          try:
+              run_playwright_probe("ph", "https://www.picturehouses.com/cinema/hackney-picturehouse", accept_cookies=True, wait_ms=5000, scroll=True)
+          except Exception as e:
+              print(f"[ph-pw] ERROR: {e}")
+
+          print("\n=== DIAG: VUE ===")
+          try:
+              run_playwright_probe("vue", "https://www.myvue.com/cinema/westfield-stratford-city/whats-on", accept_cookies=True, wait_ms=6000, scroll=True)
+          except Exception as e:
+              print(f"[vue-pw] ERROR: {e}")
+
+          print("\n=== DIAG COMPLETE ===")
+          EOF
