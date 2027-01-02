@@ -1,18 +1,18 @@
 {
-  "generated_at": "2027-01-01T05:38:22+00:00",
-  "clusterflick_updated_at": "2027-01-01T00:03:21.192Z",
+  "generated_at": "2027-01-02T05:25:04+00:00",
+  "clusterflick_updated_at": "2027-01-02T00:02:54.264Z",
   "attribution": "Screening data from Clusterflick (CC BY 4.0)",
   "attribution_url": "https://clusterflick.com",
   "timezone": "Europe/London",
   "date_range": [
-    "2027-01-01",
     "2027-01-02",
     "2027-01-03",
     "2027-01-04",
     "2027-01-05",
     "2027-01-06",
     "2027-01-07",
-    "2027-01-08"
+    "2027-01-08",
+    "2027-01-09"
   ],
   "status": "ok",
   "cinemas_meta": [
@@ -25,7 +25,7 @@
       "source": "direct",
       "status": "ok",
       "error": null,
-      "film_count": 6
+      "film_count": 5
     },
     {
       "id": "picturehouse",
@@ -36,7 +36,7 @@
       "source": "clusterflick",
       "status": "ok",
       "error": null,
-      "film_count": 18
+      "film_count": 17
     },
     {
       "id": "rio",
@@ -58,1258 +58,13 @@
       "source": "clusterflick",
       "status": "ok",
       "error": null,
-      "film_count": 20
+      "film_count": 21
     }
   ],
   "days": [
     {
-      "date": "2027-01-01",
-      "label": "Today",
-      "short_date": "Fri 1 Jan",
-      "cinemas": [
-        {
-          "id": "castle",
-          "name": "The Castle Cinema",
-          "subtitle": "Chatsworth Road, Hackney",
-          "website": "https://thecastlecinema.com/calendar/",
-          "source": "direct",
-          "status": "ok",
-          "error": null,
-          "films": [
-            {
-              "title": "Coward",
-              "sort_key": "coward",
-              "match_key": "coward",
-              "poster": "posters/7dfdacd3-841b1e.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 127,
-              "url": "https://thecastlecinema.com/programme/116427/coward/",
-              "showtimes": [
-                {
-                  "time": "18:20",
-                  "format": "",
-                  "url": "https://thecastlecinema.com/bookings/18718/",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Dune: Part Three",
-              "sort_key": "dune: part three",
-              "match_key": "dune part 3",
-              "poster": "posters/c7e2f30b-40a98b.jpg",
-              "poster_source": "castle",
-              "certificate": "12A",
-              "runtime_mins": 150,
-              "url": "https://thecastlecinema.com/programme/105951/dune-part-three/",
-              "showtimes": [
-                {
-                  "time": "12:10",
-                  "format": "",
-                  "url": "https://thecastlecinema.com/interstitial/free-guest/18714/show",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "La Gradiva",
-              "sort_key": "la gradiva",
-              "match_key": "la gradiva",
-              "poster": "posters/ed420e1b-9ac875.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 145,
-              "url": "https://thecastlecinema.com/programme/117247/la-gradiva/",
-              "showtimes": [
-                {
-                  "time": "15:15",
-                  "format": "",
-                  "url": "https://thecastlecinema.com/bookings/18716/",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Paper Tiger",
-              "sort_key": "paper tiger",
-              "match_key": "paper tiger",
-              "poster": "posters/d844b377-380e83.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 115,
-              "url": "https://thecastlecinema.com/programme/116497/paper-tiger/",
-              "showtimes": [
-                {
-                  "time": "21:00",
-                  "format": "",
-                  "url": "https://thecastlecinema.com/bookings/18720/",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Silver Screenings: Remember the Night (1940)",
-              "sort_key": "silver screenings: remember the night (1940)",
-              "match_key": "remember the night",
-              "poster": "posters/4b7667cc-45fba8.jpg",
-              "poster_source": "castle",
-              "certificate": "PG",
-              "runtime_mins": 99,
-              "url": "https://thecastlecinema.com/programme/116411/silver-screenings-remember-the-night-1940/",
-              "showtimes": [
-                {
-                  "time": "12:00",
-                  "format": "",
-                  "url": "https://thecastlecinema.com/bookings/18215/",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Werwulf",
-              "sort_key": "werwulf",
-              "match_key": "werwulf",
-              "poster": "posters/9bf62b41-714dc0.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 120,
-              "url": "https://thecastlecinema.com/programme/112567/werwulf/",
-              "showtimes": [
-                {
-                  "time": "14:45",
-                  "format": "",
-                  "url": "https://thecastlecinema.com/bookings/18715/",
-                  "sold_out": false
-                },
-                {
-                  "time": "18:00",
-                  "format": "",
-                  "url": "https://thecastlecinema.com/bookings/18717/",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:50",
-                  "format": "",
-                  "url": "https://thecastlecinema.com/bookings/18719/",
-                  "sold_out": false
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "picturehouse",
-          "name": "Hackney Picturehouse",
-          "subtitle": "Mare Street, Hackney",
-          "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
-          "source": "clusterflick",
-          "status": "ok",
-          "error": null,
-          "films": [
-            {
-              "title": "Avengers: Doomsday",
-              "sort_key": "avengers: doomsday",
-              "match_key": "avengers doomsday",
-              "poster": "posters/449deda2-deb21b.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.picturehouses.com/movie-details/010/HO00018614/avengers-doomsday",
-              "showtimes": [
-                {
-                  "time": "14:10",
-                  "format": "AD",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111237/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "16:40",
-                  "format": "AD",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111235/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:10",
-                  "format": "AD",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111239/seats",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Coward",
-              "sort_key": "coward",
-              "match_key": "coward",
-              "poster": "posters/7dfdacd3-841b1e.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 127,
-              "url": "https://www.picturehouses.com/movie-details/010/HO00018854/coward",
-              "showtimes": [
-                {
-                  "time": "13:30",
-                  "format": "SUB",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111384/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:30",
-                  "format": "SUB",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111304/seats",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Dune: Part Three",
-              "sort_key": "dune: part three",
-              "match_key": "dune part 3",
-              "poster": "posters/c7e2f30b-40a98b.jpg",
-              "poster_source": "castle",
-              "certificate": "12A",
-              "runtime_mins": 150,
-              "url": "https://www.picturehouses.com/movie-details/010/HO00018566/dune-part-three",
-              "showtimes": [
-                {
-                  "time": "13:20",
-                  "format": "AD",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111236/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "17:00",
-                  "format": "AD",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111234/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:00",
-                  "format": "AD",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111238/seats",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "La Bola Negra",
-              "sort_key": "la bola negra",
-              "match_key": "la bola negra",
-              "poster": "posters/2720a5b3-452085.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.picturehouses.com/movie-details/010/HO00018749/la-bola-negra",
-              "showtimes": [
-                {
-                  "time": "16:30",
-                  "format": "AD · SUB",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111386/seats",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "La Gradiva",
-              "sort_key": "la gradiva",
-              "match_key": "la gradiva",
-              "poster": "posters/ed420e1b-9ac875.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 145,
-              "url": "https://www.picturehouses.com/movie-details/010/HO00019031/la-gradiva",
-              "showtimes": [
-                {
-                  "time": "16:50",
-                  "format": "SUB",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111303/seats",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Paper Tiger",
-              "sort_key": "paper tiger",
-              "match_key": "paper tiger",
-              "poster": "posters/d844b377-380e83.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 115,
-              "url": "https://www.picturehouses.com/movie-details/010/HO00018940/paper-tiger",
-              "showtimes": [
-                {
-                  "time": "13:50",
-                  "format": "",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111302/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "17:30",
-                  "format": "",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-110570/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:20",
-                  "format": "",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-110571/seats",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Power Trip",
-              "sort_key": "power trip",
-              "match_key": "power trip",
-              "poster": "posters/0ebb45d2-fbf374.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.picturehouses.com/movie-details/010/HO00019013/power-trip",
-              "showtimes": [
-                {
-                  "time": "13:00",
-                  "format": "",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-110572/seats",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Werwulf",
-              "sort_key": "werwulf",
-              "match_key": "werwulf",
-              "poster": "posters/9bf62b41-714dc0.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 120,
-              "url": "https://www.picturehouses.com/movie-details/010/HO00019018/werwulf",
-              "showtimes": [
-                {
-                  "time": "14:20",
-                  "format": "",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111004/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "17:30",
-                  "format": "",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111003/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:40",
-                  "format": "",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111002/seats",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "You Can See Everything",
-              "sort_key": "you can see everything",
-              "match_key": "you can see everything",
-              "poster": "posters/6f000127-e8175b.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.picturehouses.com/movie-details/010/HO00018905/you-can-see-everything",
-              "showtimes": [
-                {
-                  "time": "13:10",
-                  "format": "AD",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111305/seats",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:00",
-                  "format": "AD",
-                  "url": "https://web.picturehouses.com/order/showtimes/010-111385/seats",
-                  "sold_out": false
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "rio",
-          "name": "Rio Cinema",
-          "subtitle": "Kingsland Road, Hackney",
-          "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
-          "source": "clusterflick",
-          "status": "ok",
-          "error": null,
-          "films": [
-            {
-              "title": "COWARD",
-              "sort_key": "coward",
-              "match_key": "coward",
-              "poster": "posters/7dfdacd3-841b1e.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 127,
-              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471901",
-              "showtimes": [
-                {
-                  "time": "17:15",
-                  "format": "SUB",
-                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471993.TcsSection_1299",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "PAPER TIGER",
-              "sort_key": "paper tiger",
-              "match_key": "paper tiger",
-              "poster": "posters/d844b377-380e83.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 115,
-              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471887",
-              "showtimes": [
-                {
-                  "time": "14:30",
-                  "format": "",
-                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471991.TcsSection_1299",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:00",
-                  "format": "",
-                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471995.TcsSection_1299",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "WERWULF",
-              "sort_key": "werwulf",
-              "match_key": "werwulf",
-              "poster": "posters/9bf62b41-714dc0.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 120,
-              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471625",
-              "showtimes": [
-                {
-                  "time": "14:45",
-                  "format": "",
-                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471985.TcsSection_936",
-                  "sold_out": false
-                },
-                {
-                  "time": "17:30",
-                  "format": "",
-                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471987.TcsSection_936",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:20",
-                  "format": "",
-                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3471989.TcsSection_936",
-                  "sold_out": false
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "vue",
-          "name": "Vue Westfield Stratford",
-          "subtitle": "Westfield Stratford City",
-          "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
-          "source": "clusterflick",
-          "status": "ok",
-          "error": null,
-          "films": [
-            {
-              "title": "The Angry Birds Movie 3",
-              "sort_key": "angry birds movie 3",
-              "match_key": "angry birds movie 3",
-              "poster": "posters/7eed63cf-829781.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/the-angry-birds-movie-3",
-              "showtimes": [
-                {
-                  "time": "09:50",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021247/655564",
-                  "sold_out": false
-                },
-                {
-                  "time": "10:40",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021247/656108",
-                  "sold_out": false
-                },
-                {
-                  "time": "12:40",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021247/655477",
-                  "sold_out": false
-                },
-                {
-                  "time": "13:00",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021247/656109",
-                  "sold_out": false
-                },
-                {
-                  "time": "13:50",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021247/655581",
-                  "sold_out": false
-                },
-                {
-                  "time": "15:45",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021247/655612",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Athimanoharam (Malayalam)",
-              "sort_key": "athimanoharam (malayalam)",
-              "match_key": "athimanoharam malayalam",
-              "poster": "posters/f49b7df3-3b988f.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/athimanoharam",
-              "showtimes": [
-                {
-                  "time": "22:30",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021740/655419",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Avengers: Doomsday",
-              "sort_key": "avengers: doomsday",
-              "match_key": "avengers doomsday",
-              "poster": "posters/449deda2-deb21b.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/avengers-doomsday",
-              "showtimes": [
-                {
-                  "time": "09:50",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655486",
-                  "sold_out": false
-                },
-                {
-                  "time": "10:30",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655683",
-                  "sold_out": false
-                },
-                {
-                  "time": "10:55",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655639",
-                  "sold_out": false
-                },
-                {
-                  "time": "11:25",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655496",
-                  "sold_out": false
-                },
-                {
-                  "time": "11:55",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655539",
-                  "sold_out": false
-                },
-                {
-                  "time": "12:30",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655611",
-                  "sold_out": false
-                },
-                {
-                  "time": "13:00",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655487",
-                  "sold_out": false
-                },
-                {
-                  "time": "13:35",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655552",
-                  "sold_out": false
-                },
-                {
-                  "time": "14:15",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655640",
-                  "sold_out": false
-                },
-                {
-                  "time": "14:50",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655497",
-                  "sold_out": false
-                },
-                {
-                  "time": "15:05",
-                  "format": "3D",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655478",
-                  "sold_out": false
-                },
-                {
-                  "time": "15:30",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655447",
-                  "sold_out": false
-                },
-                {
-                  "time": "16:20",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/654829",
-                  "sold_out": false
-                },
-                {
-                  "time": "16:55",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655553",
-                  "sold_out": false
-                },
-                {
-                  "time": "17:40",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655641",
-                  "sold_out": false
-                },
-                {
-                  "time": "18:05",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655498",
-                  "sold_out": false
-                },
-                {
-                  "time": "18:40",
-                  "format": "3D",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655479",
-                  "sold_out": false
-                },
-                {
-                  "time": "19:15",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655418",
-                  "sold_out": false
-                },
-                {
-                  "time": "19:45",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/654289",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:15",
-                  "format": "SUB",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655686",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:40",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655433",
-                  "sold_out": false
-                },
-                {
-                  "time": "21:15",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655642",
-                  "sold_out": false
-                },
-                {
-                  "time": "21:35",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655499",
-                  "sold_out": false
-                },
-                {
-                  "time": "22:20",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655449",
-                  "sold_out": false
-                },
-                {
-                  "time": "22:45",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655528",
-                  "sold_out": false
-                },
-                {
-                  "time": "23:15",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655488",
-                  "sold_out": false
-                },
-                {
-                  "time": "23:50",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020262/655568",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "The Cat in the Hat",
-              "sort_key": "cat in the hat",
-              "match_key": "cat in the hat",
-              "poster": "posters/3455657a-16983b.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/the-cat-in-the-hat",
-              "showtimes": [
-                {
-                  "time": "10:05",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020314/655445",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Dune: Part Three",
-              "sort_key": "dune: part three",
-              "match_key": "dune part 3",
-              "poster": "posters/c7e2f30b-40a98b.jpg",
-              "poster_source": "castle",
-              "certificate": "12A",
-              "runtime_mins": 150,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/dune-part-three",
-              "showtimes": [
-                {
-                  "time": "11:35",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655430",
-                  "sold_out": false
-                },
-                {
-                  "time": "13:20",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655627",
-                  "sold_out": false
-                },
-                {
-                  "time": "14:00",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655684",
-                  "sold_out": false
-                },
-                {
-                  "time": "14:45",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655431",
-                  "sold_out": false
-                },
-                {
-                  "time": "16:00",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655417",
-                  "sold_out": false
-                },
-                {
-                  "time": "17:15",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/654844",
-                  "sold_out": false
-                },
-                {
-                  "time": "18:20",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655655",
-                  "sold_out": false
-                },
-                {
-                  "time": "18:55",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655448",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:05",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655514",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:30",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655567",
-                  "sold_out": false
-                },
-                {
-                  "time": "21:55",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655584",
-                  "sold_out": false
-                },
-                {
-                  "time": "23:00",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655554",
-                  "sold_out": false
-                },
-                {
-                  "time": "23:50",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021130/655434",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Focker-in-Law",
-              "sort_key": "focker-in-law",
-              "match_key": "focker in law",
-              "poster": "posters/a33992b4-729c2a.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/focker-in-law",
-              "showtimes": [
-                {
-                  "time": "17:50",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021179/655670",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Forgotten Island",
-              "sort_key": "forgotten island",
-              "match_key": "forgotten island",
-              "poster": "posters/362543df-682764.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/forgotten-island",
-              "showtimes": [
-                {
-                  "time": "10:00",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020945/655667",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Hexed",
-              "sort_key": "hexed",
-              "match_key": "hexed",
-              "poster": "posters/96451393-127e82.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/disneys-hexed",
-              "showtimes": [
-                {
-                  "time": "10:05",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021529/655610",
-                  "sold_out": false
-                },
-                {
-                  "time": "12:05",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021529/655565",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "The Hunger Games: Sunrise On The Reaping",
-              "sort_key": "hunger games: sunrise on the reaping",
-              "match_key": "hunger games sunrise on the reaping",
-              "poster": "posters/b57b9248-d5051b.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/the-hunger-games-sunrise-on-the-reaping",
-              "showtimes": [
-                {
-                  "time": "10:10",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020283/655551",
-                  "sold_out": false
-                },
-                {
-                  "time": "23:20",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020283/656110",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Irandu Vaanam",
-              "sort_key": "irandu vaanam",
-              "match_key": "irandu vaanam",
-              "poster": "posters/e9390937-1ed1b5.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/irandu-vaanam",
-              "showtimes": [
-                {
-                  "time": "15:20",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021769/656107",
-                  "sold_out": false
-                },
-                {
-                  "time": "19:00",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021769/655464",
-                  "sold_out": false
-                },
-                {
-                  "time": "21:40",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021769/655656",
-                  "sold_out": false
-                },
-                {
-                  "time": "23:00",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021769/655614",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Jumanji: Open World",
-              "sort_key": "jumanji: open world",
-              "match_key": "jumanji open world",
-              "poster": "posters/3f5d15e0-0e2828.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/jumanji-open-world",
-              "showtimes": [
-                {
-                  "time": "09:30",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655415",
-                  "sold_out": false
-                },
-                {
-                  "time": "09:45",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655476",
-                  "sold_out": false
-                },
-                {
-                  "time": "10:20",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655595",
-                  "sold_out": false
-                },
-                {
-                  "time": "11:10",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655525",
-                  "sold_out": false
-                },
-                {
-                  "time": "11:50",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655511",
-                  "sold_out": false
-                },
-                {
-                  "time": "12:45",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655446",
-                  "sold_out": false
-                },
-                {
-                  "time": "14:00",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/654838",
-                  "sold_out": false
-                },
-                {
-                  "time": "14:35",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655512",
-                  "sold_out": false
-                },
-                {
-                  "time": "15:15",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655540",
-                  "sold_out": false
-                },
-                {
-                  "time": "16:10",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655582",
-                  "sold_out": false
-                },
-                {
-                  "time": "17:00",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655526",
-                  "sold_out": false
-                },
-                {
-                  "time": "17:55",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655432",
-                  "sold_out": false
-                },
-                {
-                  "time": "18:35",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655598",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:00",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/655527",
-                  "sold_out": false
-                },
-                {
-                  "time": "23:35",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00020347/656112",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "King (Hindi)",
-              "sort_key": "king (hindi)",
-              "match_key": "king hindi",
-              "poster": "posters/70ed9253-a679d7.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/king",
-              "showtimes": [
-                {
-                  "time": "13:45",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021059/655654",
-                  "sold_out": false
-                },
-                {
-                  "time": "18:25",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021059/655613",
-                  "sold_out": false
-                },
-                {
-                  "time": "19:30",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021059/655629",
-                  "sold_out": false
-                },
-                {
-                  "time": "21:00",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021059/655542",
-                  "sold_out": false
-                },
-                {
-                  "time": "22:10",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021059/655480",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "La Gradiva (French)",
-              "sort_key": "la gradiva (french)",
-              "match_key": "la gradiva french",
-              "poster": "posters/6d419e5e-e4d751.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/la-gradiva",
-              "showtimes": [
-                {
-                  "time": "17:10",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021666/655685",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Paper Tiger",
-              "sort_key": "paper tiger",
-              "match_key": "paper tiger",
-              "poster": "posters/d844b377-380e83.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 115,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/paper-tiger",
-              "showtimes": [
-                {
-                  "time": "10:40",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021648/655626",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:20",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021648/655671",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "Werwulf",
-              "sort_key": "werwulf",
-              "match_key": "werwulf",
-              "poster": "posters/9bf62b41-714dc0.jpg",
-              "poster_source": "castle",
-              "certificate": "15",
-              "runtime_mins": 120,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/werwulf",
-              "showtimes": [
-                {
-                  "time": "10:45",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655653",
-                  "sold_out": false
-                },
-                {
-                  "time": "12:25",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655668",
-                  "sold_out": false
-                },
-                {
-                  "time": "13:10",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655596",
-                  "sold_out": false
-                },
-                {
-                  "time": "14:30",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655566",
-                  "sold_out": false
-                },
-                {
-                  "time": "15:10",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655669",
-                  "sold_out": false
-                },
-                {
-                  "time": "15:50",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655597",
-                  "sold_out": false
-                },
-                {
-                  "time": "16:40",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655628",
-                  "sold_out": false
-                },
-                {
-                  "time": "17:25",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655513",
-                  "sold_out": false
-                },
-                {
-                  "time": "18:10",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655541",
-                  "sold_out": false
-                },
-                {
-                  "time": "19:10",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655583",
-                  "sold_out": false
-                },
-                {
-                  "time": "20:15",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/654848",
-                  "sold_out": false
-                },
-                {
-                  "time": "21:20",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655599",
-                  "sold_out": false
-                },
-                {
-                  "time": "22:45",
-                  "format": "AD",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021331/655465",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "You Can See Everything",
-              "sort_key": "you can see everything",
-              "match_key": "you can see everything",
-              "poster": "posters/6f000127-e8175b.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/you-can-see-everything",
-              "showtimes": [
-                {
-                  "time": "10:20",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021619/655580",
-                  "sold_out": false
-                }
-              ]
-            },
-            {
-              "title": "ZERO A.D.",
-              "sort_key": "zero a.d.",
-              "match_key": "zero a d",
-              "poster": "posters/a0db6084-f8dcfa.jpg",
-              "poster_source": "tmdb",
-              "certificate": "",
-              "runtime_mins": null,
-              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/zero-ad-the-birth-of-christ",
-              "showtimes": [
-                {
-                  "time": "12:10",
-                  "format": "",
-                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021726/655416",
-                  "sold_out": false
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "date": "2027-01-02",
-      "label": "Tomorrow",
+      "label": "Today",
       "short_date": "Sat 2 Jan",
       "cinemas": [
         {
@@ -2282,7 +1037,7 @@
               "title": "Irandu Vaanam",
               "sort_key": "irandu vaanam",
               "match_key": "irandu vaanam",
-              "poster": "posters/e9390937-1ed1b5.jpg",
+              "poster": "posters/e9390937-1c00ef.jpg",
               "poster_source": "tmdb",
               "certificate": "",
               "runtime_mins": null,
@@ -2628,7 +1383,7 @@
                   "time": "00:05",
                   "format": "AD",
                   "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021726/655600",
-                  "sold_out": false
+                  "sold_out": true
                 },
                 {
                   "time": "09:00",
@@ -2650,7 +1405,7 @@
     },
     {
       "date": "2027-01-03",
-      "label": "Sunday",
+      "label": "Tomorrow",
       "short_date": "Sun 3 Jan",
       "cinemas": [
         {
@@ -3605,7 +2360,7 @@
               "title": "Irandu Vaanam",
               "sort_key": "irandu vaanam",
               "match_key": "irandu vaanam",
-              "poster": "posters/e9390937-1ed1b5.jpg",
+              "poster": "posters/e9390937-1c00ef.jpg",
               "poster_source": "tmdb",
               "certificate": "",
               "runtime_mins": null,
@@ -4898,7 +3653,7 @@
               "title": "Irandu Vaanam",
               "sort_key": "irandu vaanam",
               "match_key": "irandu vaanam",
-              "poster": "posters/e9390937-1ed1b5.jpg",
+              "poster": "posters/e9390937-1c00ef.jpg",
               "poster_source": "tmdb",
               "certificate": "",
               "runtime_mins": null,
@@ -5987,7 +4742,7 @@
               "title": "Irandu Vaanam",
               "sort_key": "irandu vaanam",
               "match_key": "irandu vaanam",
-              "poster": "posters/e9390937-1ed1b5.jpg",
+              "poster": "posters/e9390937-1c00ef.jpg",
               "poster_source": "tmdb",
               "certificate": "",
               "runtime_mins": null,
@@ -7178,7 +5933,7 @@
               "title": "Irandu Vaanam",
               "sort_key": "irandu vaanam",
               "match_key": "irandu vaanam",
-              "poster": "posters/e9390937-1ed1b5.jpg",
+              "poster": "posters/e9390937-1c00ef.jpg",
               "poster_source": "tmdb",
               "certificate": "",
               "runtime_mins": null,
@@ -8309,7 +7064,7 @@
               "title": "Irandu Vaanam",
               "sort_key": "irandu vaanam",
               "match_key": "irandu vaanam",
-              "poster": "posters/e9390937-1ed1b5.jpg",
+              "poster": "posters/e9390937-1c00ef.jpg",
               "poster_source": "tmdb",
               "certificate": "",
               "runtime_mins": null,
@@ -8795,6 +7550,146 @@
                   "time": "19:30",
                   "format": "",
                   "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021472/652557",
+                  "sold_out": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "label": "Saturday",
+      "short_date": "Sat 9 Jan",
+      "cinemas": [
+        {
+          "id": "castle",
+          "name": "The Castle Cinema",
+          "subtitle": "Chatsworth Road, Hackney",
+          "website": "https://thecastlecinema.com/calendar/",
+          "source": "direct",
+          "status": "ok",
+          "error": null,
+          "films": []
+        },
+        {
+          "id": "picturehouse",
+          "name": "Hackney Picturehouse",
+          "subtitle": "Mare Street, Hackney",
+          "website": "https://www.picturehouses.com/cinema/hackney-picturehouse",
+          "source": "clusterflick",
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Club Kid",
+              "sort_key": "club kid",
+              "match_key": "club kid",
+              "poster": "posters/43fffd3f-a3c7ff.jpg",
+              "poster_source": "tmdb",
+              "certificate": "15",
+              "runtime_mins": 121,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018987/club-kid",
+              "showtimes": [
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111507/seats",
+                  "sold_out": false
+                }
+              ]
+            },
+            {
+              "title": "The History of Concrete",
+              "sort_key": "history of concrete",
+              "match_key": "history of concrete",
+              "poster": "posters/404c9c0c-052276.jpg",
+              "poster_source": "tmdb",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.picturehouses.com/movie-details/010/HO00018985/the-history-of-concrete",
+              "showtimes": [
+                {
+                  "time": "20:40",
+                  "format": "",
+                  "url": "https://web.picturehouses.com/order/showtimes/010-111591/seats",
+                  "sold_out": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rio",
+          "name": "Rio Cinema",
+          "subtitle": "Kingsland Road, Hackney",
+          "website": "https://riocinema.org.uk/Rio.dll/WhatsOn",
+          "source": "clusterflick",
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "CLUB KID",
+              "sort_key": "club kid",
+              "match_key": "club kid",
+              "poster": "posters/43fffd3f-a3c7ff.jpg",
+              "poster_source": "tmdb",
+              "certificate": "15",
+              "runtime_mins": 121,
+              "url": "https://riocinema.org.uk/Rio.dll/WhatsOn?f=3471917",
+              "showtimes": [
+                {
+                  "time": "20:30",
+                  "format": "",
+                  "url": "https://riocinema.org.uk/Rio.dll/Booking?Booking=TSelectItems.waSelectItemsPrompt.TcsWebMenuItem_0.TcsWebTab_0.TcsPerformance_3472077.TcsSection_936",
+                  "sold_out": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vue",
+          "name": "Vue Westfield Stratford",
+          "subtitle": "Westfield Stratford City",
+          "website": "https://www.myvue.com/cinema/westfield-stratford-city/whats-on",
+          "source": "clusterflick",
+          "status": "ok",
+          "error": null,
+          "films": [
+            {
+              "title": "Ink",
+              "sort_key": "ink",
+              "match_key": "ink",
+              "poster": "posters/ec437ab6-5fa1fd.jpg",
+              "poster_source": "picturehouse",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/ink",
+              "showtimes": [
+                {
+                  "time": "19:30",
+                  "format": "",
+                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021472/656060",
+                  "sold_out": false
+                }
+              ]
+            },
+            {
+              "title": "Violetta Villas (Polish)",
+              "sort_key": "violetta villas (polish)",
+              "match_key": "violetta villas polish",
+              "poster": "posters/664851e2-aeee9c.jpg",
+              "poster_source": "tmdb",
+              "certificate": "",
+              "runtime_mins": null,
+              "url": "https://www.myvue.com/cinema/westfield-stratford-city/film/violetta-villas",
+              "showtimes": [
+                {
+                  "time": "18:15",
+                  "format": "",
+                  "url": "https://www.myvue.com/book-tickets/summary/10074/HO00021775/656106",
                   "sold_out": false
                 }
               ]
